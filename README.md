@@ -1,0 +1,51 @@
+# Robô de postagens do Instagram
+
+Publica sozinho, pela API oficial do Instagram, o que estiver na `agenda.csv`.
+Roda a cada 15 minutos no GitHub Actions, sem custo.
+
+## Como agendar
+
+1. Coloque o arquivo (vídeo .mp4 ou imagem .jpg) na pasta `midia/`.
+2. Acrescente uma linha na `agenda.csv`.
+
+| Coluna | O que colocar |
+|---|---|
+| data | `03/12/2026` |
+| hora | `18:30` (horário da Bahia) |
+| tipo | `reel`, `story`, `carrossel` ou `foto` |
+| modo | `auto` (publica sozinho) ou `rascunho` (só te avisa) |
+| arquivos | nome do arquivo em `midia/`; no carrossel, separe com `;` |
+| legenda | texto do post, com no máximo 5 hashtags |
+| capa | imagem de capa do Reel (opcional) |
+| link | link da figurinha do Story (vira rascunho) |
+| enquete | opções separadas por `\|` (vira rascunho) |
+| status, id_publicado | o robô preenche |
+| obs | anotação livre |
+
+## Regras do robô
+
+- **auto:** publica na hora marcada (margem de uns 15 a 20 minutos).
+- **rascunho**, ou Story com link ou enquete: não publica. Abre um lembrete
+  (issue) com a arte, o link e as opções prontos para copiar. O aviso chega
+  pelo aplicativo ou e-mail do GitHub.
+- Post vencido há mais de 6 horas não sai sozinho: fica como `perdido` e você é avisado.
+- No máximo 3 posts por rodada.
+- Qualquer erro vira lembrete, com o motivo.
+
+## Limites da API
+
+- Imagens só em JPEG. Vídeo em MP4 ou MOV, até 300 MB na API e 100 MB por
+  arquivo no GitHub.
+- Story não aceita figurinha de link, enquete nem local.
+- Carrossel de fotos não aceita música. Para ter música, o carrossel é
+  convertido em Reel na edição, com a trilha já embutida no vídeo.
+
+## Segredos (Settings > Secrets and variables > Actions)
+
+- `IG_TOKEN`: token de acesso de longa duração
+- `IG_USER_ID`: ID da conta profissional do Instagram
+- `FB_APP_ID` e `FB_APP_SECRET`: opcionais, para avisar antes do token vencer
+
+## Testar sem publicar
+
+Aba Actions > Publicar no Instagram > Run workflow, com "Só simular" marcado.
