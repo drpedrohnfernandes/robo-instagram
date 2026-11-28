@@ -275,6 +275,7 @@ if __name__ == "__main__":
     if not SIMULAR:
         faltando = [v for v in ("IG_TOKEN", "IG_USER_ID", "GITHUB_REPOSITORY") if not os.environ.get(v)]
         if faltando:
-            sys.exit("Faltam os segredos: " + ", ".join(faltando))
+            print("Aguardando configuração. Faltam os segredos: " + ", ".join(faltando))
+            sys.exit(0)
     conferir_token()
     rodar()
