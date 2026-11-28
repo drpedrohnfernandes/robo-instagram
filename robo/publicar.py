@@ -8,6 +8,7 @@ Só usa a biblioteca padrão do Python.
 import csv
 import json
 import os
+import subprocess
 import sys
 import time
 import urllib.error
@@ -67,7 +68,8 @@ def ig(metodo, caminho, **params):
 
 def url_midia(arquivo):
     repo = os.environ["GITHUB_REPOSITORY"]
-    ref = os.environ.get("GITHUB_SHA", "main")
+    ref = subprocess.run(["git", "rev-parse", "HEAD"], capture_output=True,
+                         text=True).stdout.strip() or "main"
     return (f"https://raw.githubusercontent.com/{repo}/{ref}/midia/"
             + urllib.parse.quote(arquivo))
 
