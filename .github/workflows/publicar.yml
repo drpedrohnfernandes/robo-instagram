@@ -9,6 +9,10 @@ on:
         description: "Só simular (não publica nada)"
         type: boolean
         default: true
+      conferir:
+        description: "Só conferir o acesso à conta (não publica nada)"
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -30,11 +34,12 @@ jobs:
       - name: Rodar o robô
         env:
           IG_TOKEN: ${{ secrets.IG_TOKEN }}
-          IG_USER_ID: ${{ secrets.IG_USER_ID }}
+          IG_USER_ID: "17841400869525550"
           FB_APP_ID: ${{ secrets.FB_APP_ID }}
           FB_APP_SECRET: ${{ secrets.FB_APP_SECRET }}
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           SIMULAR: ${{ inputs.simular && '1' || '' }}
+          CONFERIR: ${{ inputs.conferir && '1' || '' }}
         run: python robo/publicar.py
       - name: Salvar o status na agenda
         run: |

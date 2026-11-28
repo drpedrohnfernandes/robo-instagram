@@ -277,5 +277,15 @@ if __name__ == "__main__":
         if faltando:
             print("Aguardando configuração. Faltam os segredos: " + ", ".join(faltando))
             sys.exit(0)
+    if os.environ.get("CONFERIR") == "1":
+        try:
+            conta = ig("GET", os.environ["IG_USER_ID"], fields="username,media_count")
+            limite = ig("GET", f"{os.environ['IG_USER_ID']}/content_publishing_limit",
+                        fields="quota_usage,config")
+            print("ACESSO OK: conta @" + conta.get("username", "?"),
+                  "| posts:", conta.get("media_count"), "| limite:", json.dumps(limite.get("data")))
+        except Erro as e:
+            sys.exit(f"ACESSO FALHOU: {e}")
+        sys.exit(0)
     conferir_token()
     rodar()

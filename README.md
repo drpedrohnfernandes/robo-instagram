@@ -43,7 +43,7 @@ Roda a cada 15 minutos no GitHub Actions, sem custo.
 ## Segredos (Settings > Secrets and variables > Actions)
 
 - `IG_TOKEN`: token de acesso de longa duração
-- `IG_USER_ID`: ID da conta profissional do Instagram
+- O ID da conta do Instagram fica no próprio agendador (não é sigiloso)
 - `FB_APP_ID` e `FB_APP_SECRET`: opcionais, para avisar antes do token vencer
 
 ## Testar sem publicar
