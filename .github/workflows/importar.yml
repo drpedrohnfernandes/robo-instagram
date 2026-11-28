@@ -1,0 +1,40 @@
+name: Importar mídias
+
+on:
+  workflow_dispatch:
+    inputs:
+      lista:
+        description: 'Uma mídia por item, separadas por ";": nome-do-arquivo URL'
+        required: true
+
+permissions:
+  contents: write
+
+concurrency:
+  group: publicar
+  cancel-in-progress: false
+
+jobs:
+  importar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install --quiet pillow
+      - name: Baixar
+        env:
+          LISTA: ${{ inputs.lista }}
+        run: python robo/importar.py
+      - name: Salvar
+        run: |
+          git config user.name "robo-instagram"
+          git config user.email "robo@users.noreply.github.com"
+          git add midia
+          git diff --cached --quiet || git commit -m "Importa mídias"
+          git pull --rebase
+          git push

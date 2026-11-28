@@ -157,13 +157,22 @@ def abrir_lembrete(titulo, texto):
 
 def texto_rascunho(linha):
     arquivos = [a.strip() for a in linha["arquivos"].split(";") if a.strip()]
-    partes = ["Este post precisa de você. Baixe a arte, poste e adicione a figurinha.", ""]
-    partes.append("**Arte:**")
-    for a in arquivos:
+    if linha["tipo"] == "carrossel":
+        partes = ["Carrossel para você postar com a música. Salve os slides na ordem "
+                  "(toque e segure em cada imagem), monte o post e adicione a música.", ""]
+    elif linha["tipo"] == "reel":
+        partes = ["Este Reel precisa de você. Baixe o vídeo e poste.", ""]
+    else:
+        partes = ["Este Story precisa de você. Salve a arte, poste e adicione a figurinha.", ""]
+    for i, a in enumerate(arquivos, start=1):
         try:
-            partes.append(f"- {url_midia(a)}")
+            u = url_midia(a)
         except KeyError:
-            partes.append(f"- midia/{a}")
+            u = f"midia/{a}"
+        if a.lower().endswith(VIDEO):
+            partes.append(f"- Vídeo: {u}")
+        else:
+            partes += [f"**{i}.**", f"![{a}]({u})", ""]
     if linha["link"]:
         partes += ["", f"**Figurinha de link:** {linha['link']}"]
     if linha["enquete"]:
