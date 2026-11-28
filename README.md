@@ -37,8 +37,10 @@ Roda sozinho no GitHub Actions (confere a agenda a cada 5 minutos), sem custo.
 - Imagens só em JPEG. Vídeo em MP4 ou MOV, até 300 MB na API e 100 MB por
   arquivo no GitHub.
 - Story não aceita figurinha de link, enquete nem local.
-- Carrossel de fotos não aceita música. Para ter música, o carrossel é
-  convertido em Reel na edição, com a trilha já embutida no vídeo.
+- Carrossel de fotos não aceita música pela API. Por isso o padrão é o
+  carrossel em modo `auto`: o robô publica sozinho os slides e a legenda, sem
+  música. Só quando um post específico precisar de música ele entra como
+  `rascunho`, e aí o robô avisa para você publicar à mão.
 
 ## Segredos (Settings > Secrets and variables > Actions)
 
