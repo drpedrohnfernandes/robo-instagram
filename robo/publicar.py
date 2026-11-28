@@ -264,8 +264,8 @@ def conferir_token():
     app = os.environ.get("FB_APP_ID"), os.environ.get("FB_APP_SECRET")
     if SIMULAR or not all(app) or not os.environ.get("IG_TOKEN"):
         return
-    if datetime.now(FUSO).hour != 8 or datetime.now(FUSO).minute >= 15:
-        return                                  # uma vez por dia
+    if datetime.now(FUSO).hour != 8 or datetime.now(FUSO).minute >= 5:
+        return                                  # uma vez por dia (o robô confere a cada 5 min)
     try:
         d = http("GET", f"{GRAPH}/debug_token?" + urllib.parse.urlencode(
             {"input_token": os.environ["IG_TOKEN"],

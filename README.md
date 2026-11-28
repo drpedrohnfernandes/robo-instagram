@@ -1,7 +1,7 @@
 # Robô de postagens do Instagram
 
 Publica sozinho, pela API oficial do Instagram, o que estiver na `agenda.csv`.
-Roda a cada 15 minutos no GitHub Actions, sem custo.
+Roda sozinho no GitHub Actions (confere a agenda a cada 5 minutos), sem custo.
 
 ## Como agendar
 
@@ -24,7 +24,7 @@ Roda a cada 15 minutos no GitHub Actions, sem custo.
 
 ## Regras do robô
 
-- **auto:** publica na hora marcada (margem de uns 15 a 20 minutos).
+- **auto:** publica na hora marcada (margem de uns 5 a 10 minutos).
 - **rascunho**, ou Story com link ou enquete: não publica. Abre um lembrete
   (issue) com a arte, o link e as opções prontos para copiar. O aviso chega
   pelo aplicativo ou e-mail do GitHub.

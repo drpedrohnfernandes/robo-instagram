@@ -19,13 +19,14 @@ permissions:
   issues: write
 
 concurrency:
-  group: publicar
+  # a simulação não publica nem grava nada, então não precisa esperar na fila
+  group: ${{ (github.event_name == 'workflow_dispatch' && inputs.simular) && 'simular' || 'publicar' }}
   cancel-in-progress: false
 
 jobs:
   publicar:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 75
     steps:
       - uses: actions/checkout@v4
         with:
@@ -42,14 +43,24 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           SIMULAR: ${{ inputs.simular && '1' || '' }}
           CONFERIR: ${{ inputs.conferir && '1' || '' }}
-        run: python robo/publicar.py
-      - name: Salvar o status na agenda
+          # O agendador do GitHub atrasa (na prática roda 1 vez por hora).
+          # Por isso a rodada agendada fica acordada ~55 min e confere a
+          # agenda a cada 5 min. A rodada manual confere uma vez só.
+          VOLTAS: ${{ github.event_name == 'schedule' && '11' || '1' }}
         run: |
-          if ! git diff --quiet agenda.csv; then
-            git config user.name "robo-instagram"
-            git config user.email "robo@users.noreply.github.com"
-            git add agenda.csv
-            git commit -m "Atualiza status da agenda"
-            git pull --rebase
-            git push
-          fi
+          git config user.name "robo-instagram"
+          git config user.email "robo@users.noreply.github.com"
+          for volta in $(seq 1 "$VOLTAS"); do
+            if [ "$volta" -gt 1 ]; then
+              sleep 300
+              git pull --quiet --rebase origin main || { echo "não consegui atualizar a agenda"; exit 1; }
+            fi
+            python robo/publicar.py
+            # salva o status logo depois de cada conferida, para nunca repetir um post
+            if ! git diff --quiet agenda.csv; then
+              git add agenda.csv
+              git commit -m "Atualiza status da agenda"
+              git pull --rebase origin main
+              git push origin HEAD:main
+            fi
+          done
