@@ -24,6 +24,8 @@ for linha in os.environ.get("LISTA", "").replace(";", "\n").splitlines():
         dados = r.read()
     if len(dados) > LIMITE:
         sys.exit(f"{nome}: {len(dados) // 1048576} MB, acima do limite de 95 MB")
+    if nome.lower().endswith((".mp4", ".mov")) and b"ftyp" not in dados[:16]:
+        sys.exit(f"{nome}: o link não devolveu um vídeo (veio outra coisa, {len(dados)} bytes)")
     destino = os.path.join("midia", nome)
     if nome.lower().endswith((".jpg", ".jpeg")):
         Image.open(io.BytesIO(dados)).convert("RGB").save(
