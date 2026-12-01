@@ -93,11 +93,13 @@ def esperar_pronto(container):
     if SIMULAR:
         return
     for _ in range(30):                       # até ~10 min
-        st = ig("GET", container, fields="status_code,status").get("status_code")
+        resp = ig("GET", container, fields="status_code,status")
+        st = resp.get("status_code")
         if st == "FINISHED":
             return
         if st in ("ERROR", "EXPIRED"):
-            raise Erro(f"o Instagram recusou a mídia ({st})")
+            motivo = str(resp.get("status") or "sem detalhe")[:300]
+            raise Erro(f"o Instagram recusou a mídia ({st}): {motivo}")
         time.sleep(20)
     raise Erro("a mídia não ficou pronta em 10 minutos")
 
