@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
-"""Robô de postagens do Instagram (@drpedrohnfernandes).
+"""Robô de postagens do Instagram e do Threads (@drpedrohnfernandes).
 
 Lê agenda.csv, publica pela API oficial o que venceu (modo auto) e abre um
 lembrete (issue no GitHub) para o que precisa de figurinha manual (rascunho).
+Linhas do tipo "threads" vão para o Threads (texto, fio e imagens).
 Só usa a biblioteca padrão do Python.
 """
 import csv
@@ -19,13 +20,16 @@ from zoneinfo import ZoneInfo
 
 FUSO = ZoneInfo("America/Bahia")
 GRAPH = "https://graph.facebook.com/v26.0"
+THREADS = "https://graph.threads.net/v1.0"
 AGENDA = os.environ.get("AGENDA", "agenda.csv")
 SIMULAR = os.environ.get("SIMULAR", "") == "1"
 JANELA_HORAS = 6        # post vencido há mais que isso não sai sozinho
 MAX_POR_RODADA = 3      # trava de segurança
 COLUNAS = ["data", "hora", "tipo", "modo", "arquivos", "legenda", "capa",
            "link", "enquete", "status", "id_publicado", "obs"]
-TIPOS = {"reel", "story", "carrossel", "foto"}
+TIPOS = {"reel", "story", "carrossel", "foto", "threads"}
+SEPARADOR_FIO = "---"   # na legenda do Threads, uma linha só com --- separa os posts do fio
+LIMITE_THREADS = 500    # caracteres por post no Threads
 VIDEO = (".mp4", ".mov")
 
 
@@ -143,6 +147,136 @@ def publicar(linha):
     return ig("POST", f"{os.environ['IG_USER_ID']}/media_publish", creation_id=c)["id"]
 
 
+# ---------- Threads ----------
+
+def th(metodo, caminho, **params):
+    params["access_token"] = os.environ["THREADS_TOKEN"]
+    if metodo == "GET":
+        return http("GET", f"{THREADS}/{caminho}?{urllib.parse.urlencode(params)}")
+    return http("POST", f"{THREADS}/{caminho}", params)
+
+
+def partes_do_fio(legenda):
+    partes, atual = [], []
+    for linha in legenda.splitlines():
+        if linha.strip() == SEPARADOR_FIO:
+            partes.append("\n".join(atual).strip())
+            atual = []
+        else:
+            atual.append(linha)
+    partes.append("\n".join(atual).strip())
+    partes = [p for p in partes if p]
+    if not partes:
+        raise Erro("post do Threads sem texto (coluna 'legenda' vazia)")
+    for i, p in enumerate(partes, start=1):
+        if len(p) > LIMITE_THREADS:
+            raise Erro(f"parte {i} do Threads tem {len(p)} caracteres (máximo {LIMITE_THREADS})")
+    return partes
+
+
+def th_container(**params):
+    if SIMULAR:
+        print("   [simulação] container do Threads:", params)
+        return "SIMULADO"
+    if not os.environ.get("THREADS_TOKEN"):
+        raise Erro("falta o segredo THREADS_TOKEN")
+    return th("POST", "me/threads", **params)["id"]
+
+
+def th_esperar(container):
+    if SIMULAR:
+        return
+    for _ in range(30):                       # até ~5 min
+        resp = th("GET", container, fields="status,error_message")
+        st = resp.get("status")
+        if st in ("FINISHED", "PUBLISHED"):
+            return
+        if st in ("ERROR", "EXPIRED"):
+            motivo = str(resp.get("error_message") or "sem detalhe")[:300]
+            raise Erro(f"o Threads recusou o post ({st}): {motivo}")
+        time.sleep(10)
+    raise Erro("o post do Threads não ficou pronto em 5 minutos")
+
+
+def th_publicar_container(container):
+    th_esperar(container)
+    if SIMULAR:
+        return "SIMULADO"
+    return th("POST", "me/threads_publish", creation_id=container)["id"]
+
+
+def publicar_threads(linha):
+    """Primeiro post com as imagens (opcional) e o link; os demais viram fio."""
+    partes = partes_do_fio(linha["legenda"])
+    arquivos = [a.strip() for a in linha["arquivos"].split(";") if a.strip()]
+    if arquivos:
+        conferir_arquivos(arquivos)
+        if len(arquivos) > 20:
+            raise Erro("o Threads aceita no máximo 20 imagens/vídeos por post")
+    ids = []
+    anterior = None
+    for i, texto in enumerate(partes):
+        p = {"text": texto}
+        if anterior:
+            p["reply_to_id"] = anterior
+        if i == 0 and linha["link"] and not arquivos:
+            p["link_attachment"] = linha["link"]
+        if i == 0 and len(arquivos) == 1:
+            a = arquivos[0]
+            if a.lower().endswith(VIDEO):
+                p.update(media_type="VIDEO", video_url=url_midia(a))
+            else:
+                p.update(media_type="IMAGE", image_url=url_midia(a))
+            c = th_container(**p)
+        elif i == 0 and len(arquivos) > 1:
+            filhos = []
+            for a in arquivos:
+                if a.lower().endswith(VIDEO):
+                    f = th_container(media_type="VIDEO", video_url=url_midia(a),
+                                     is_carousel_item="true")
+                else:
+                    f = th_container(media_type="IMAGE", image_url=url_midia(a),
+                                     is_carousel_item="true")
+                th_esperar(f)
+                filhos.append(f)
+            p.update(media_type="CAROUSEL", children=",".join(filhos))
+            c = th_container(**p)
+        else:
+            p["media_type"] = "TEXT"
+            c = th_container(**p)
+        anterior = th_publicar_container(c)
+        ids.append(anterior)
+        if SIMULAR:
+            anterior = f"SIMULADO-{i + 1}"
+    return ";".join(ids)
+
+
+def conferir_token_threads():
+    """Renova o token do Threads uma vez por dia (ele vale 60 dias)."""
+    if SIMULAR or not os.environ.get("THREADS_TOKEN"):
+        return
+    if datetime.now(FUSO).hour != 8 or datetime.now(FUSO).minute >= 5:
+        return
+    try:
+        resp = http("GET", f"https://graph.threads.net/refresh_access_token?" + urllib.parse.urlencode(
+            {"grant_type": "th_refresh_token", "access_token": os.environ["THREADS_TOKEN"]}))
+    except Erro as e:
+        print("não consegui renovar o token do Threads:", e)
+        if "expired" in str(e).lower() or "validating access token" in str(e).lower():
+            abrir_lembrete("Token do Threads inválido",
+                           "O robô parou de publicar no Threads. Gere um token novo no app da "
+                           "Meta (caso de uso Threads > Configurações > Gerador de token) e "
+                           "atualize o segredo THREADS_TOKEN.")
+        return
+    dias = int(resp.get("expires_in", 0)) // 86400
+    print(f"token do Threads renovado: vale mais {dias} dias")
+    if resp.get("access_token") and resp["access_token"] != os.environ["THREADS_TOKEN"]:
+        abrir_lembrete("Atualize o token do Threads",
+                       "A Meta passou a entregar um token novo a cada renovação. Gere um token "
+                       "no app da Meta (caso de uso Threads > Configurações > Gerador de token) "
+                       f"e atualize o segredo THREADS_TOKEN. O atual vale mais {dias} dias.")
+
+
 # ---------- Lembretes (issues do GitHub) ----------
 
 def abrir_lembrete(titulo, texto):
@@ -159,7 +293,10 @@ def abrir_lembrete(titulo, texto):
 
 def texto_rascunho(linha):
     arquivos = [a.strip() for a in linha["arquivos"].split(";") if a.strip()]
-    if linha["tipo"] == "carrossel":
+    if linha["tipo"] == "threads":
+        partes = ["Post do Threads para você publicar à mão. Cada bloco separado por "
+                  "--- é um post do fio, na ordem.", ""]
+    elif linha["tipo"] == "carrossel":
         partes = ["Carrossel para você postar com a música. Salve os slides na ordem "
                   "(toque e segure em cada imagem), monte o post e adicione a música.", ""]
     elif linha["tipo"] == "reel":
@@ -221,7 +358,7 @@ def rodar(agora=None):
         rotulo = f"{l['tipo']} de {l['data']} {l['hora']}"
         try:
             if l["tipo"] not in TIPOS:
-                raise Erro(f"tipo '{l['tipo']}' inválido (use reel, story, carrossel ou foto)")
+                raise Erro(f"tipo '{l['tipo']}' inválido (use reel, story, carrossel, foto ou threads)")
             hora = quando(l)
         except (Erro, ValueError) as e:
             l["status"] = f"erro: {e}"
@@ -245,7 +382,10 @@ def rodar(agora=None):
                 abrir_lembrete(f"Hora de postar: {rotulo}", texto_rascunho(l))
                 l["status"] = "lembrete enviado"
             else:
-                l["id_publicado"] = publicar(l)
+                if l["tipo"] == "threads":
+                    l["id_publicado"] = publicar_threads(l)
+                else:
+                    l["id_publicado"] = publicar(l)
                 l["status"] = "publicado"
         except Erro as e:
             l["status"] = f"erro: {e}"
@@ -299,6 +439,17 @@ if __name__ == "__main__":
                   "| posts:", conta.get("media_count"), "| limite:", json.dumps(limite.get("data")))
         except Erro as e:
             sys.exit(f"ACESSO FALHOU: {e}")
+        if os.environ.get("THREADS_TOKEN"):
+            try:
+                conta = th("GET", "me", fields="username")
+                limite = th("GET", "me/threads_publishing_limit", fields="quota_usage,config")
+                print("THREADS OK: conta @" + conta.get("username", "?"),
+                      "| limite:", json.dumps(limite.get("data")))
+            except Erro as e:
+                sys.exit(f"THREADS FALHOU: {e}")
+        else:
+            print("THREADS: segredo THREADS_TOKEN não configurado")
         sys.exit(0)
     conferir_token()
+    conferir_token_threads()
     rodar()

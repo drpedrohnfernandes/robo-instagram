@@ -1,6 +1,6 @@
-# Robô de postagens do Instagram
+# Robô de postagens do Instagram e do Threads
 
-Publica sozinho, pela API oficial do Instagram, o que estiver na `agenda.csv`.
+Publica sozinho, pela API oficial do Instagram e do Threads, o que estiver na `agenda.csv`.
 Roda sozinho no GitHub Actions (confere a agenda a cada 5 minutos), sem custo.
 
 ## Como agendar
@@ -12,7 +12,7 @@ Roda sozinho no GitHub Actions (confere a agenda a cada 5 minutos), sem custo.
 |---|---|
 | data | `03/12/2026` |
 | hora | `18:30` (horário da Bahia) |
-| tipo | `reel`, `story`, `carrossel` ou `foto` |
+| tipo | `reel`, `story`, `carrossel`, `foto` ou `threads` |
 | modo | `auto` (publica sozinho) ou `rascunho` (só te avisa) |
 | arquivos | nome do arquivo em `midia/`; no carrossel, separe com `;` |
 | legenda | texto do post, com no máximo 5 hashtags |
@@ -21,6 +21,21 @@ Roda sozinho no GitHub Actions (confere a agenda a cada 5 minutos), sem custo.
 | enquete | opções separadas por `\|` (vira rascunho) |
 | status, id_publicado | o robô preenche |
 | obs | anotação livre |
+
+## Threads
+
+Linha com tipo `threads` vai para o Threads, não para o Instagram.
+
+- **legenda:** o texto do post, até 500 caracteres. Para um fio, separe os
+  posts com uma linha só com `---`; o robô publica o primeiro e responde a ele
+  com os seguintes, na ordem.
+- **arquivos:** opcional. Uma imagem (JPEG ou PNG) ou vídeo vai junto com o
+  primeiro post; de 2 a 20 viram carrossel.
+- **link:** opcional, vira a prévia de link do primeiro post (só quando não há
+  imagem).
+- `modo` `rascunho` abre um lembrete com o texto pronto para você postar à mão.
+- O token do Threads (segredo `THREADS_TOKEN`) vale 60 dias e o robô o renova
+  sozinho todo dia às 8h. Se ele parar de funcionar, o robô abre um lembrete.
 
 ## Regras do robô
 
@@ -45,6 +60,7 @@ Roda sozinho no GitHub Actions (confere a agenda a cada 5 minutos), sem custo.
 ## Segredos (Settings > Secrets and variables > Actions)
 
 - `IG_TOKEN`: token de acesso de longa duração
+- `THREADS_TOKEN`: token de longa duração do Threads (gerado no app da Meta, caso de uso Threads > Configurações > Gerador de token)
 - O ID da conta do Instagram fica no próprio agendador (não é sigiloso)
 - `FB_APP_ID` e `FB_APP_SECRET`: opcionais, para avisar antes do token vencer
 
