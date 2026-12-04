@@ -1,0 +1,11 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Conectado · Postagens Dr Pedro</title>
+<style>body{font-family:system-ui,sans-serif;max-width:680px;margin:40px auto;padding:0 20px;line-height:1.6;color:#222}code{display:block;padding:12px;background:#f1f4f1;border-radius:8px;word-break:break-all;font-size:15px}</style></head><body>
+<h1>Quase lá</h1>
+<p id="msg">Copie o código abaixo e cole na ação "Conectar o TikTok" do GitHub (campo código). Ele vale por poucos minutos.</p>
+<code id="code">(sem código)</code>
+<script>
+var p=new URLSearchParams(location.search);
+if(p.get('code')){document.getElementById('code').textContent=p.get('code');}
+else if(p.get('error')){document.getElementById('msg').textContent='O TikTok não autorizou: '+(p.get('error_description')||p.get('error'));}
+</script>
+</body></html>
