@@ -1,6 +1,6 @@
 data,hora,tipo,modo,arquivos,legenda,capa,link,enquete,status,id_publicado,obs,responder_a
-28/11/2026,09:05,story,auto,story-tdah-convivencia.jpg,,,,,publicado,18133497104309659,teste do robô
-28/11/2026,11:30,story,rascunho,2811-story-quiz.jpg,,,,,lembrete enviado,,"Figurinha de QUIZ: ""Conseguir se concentrar no que gosta descarta TDAH?"" Opções: Descarta · Não descarta (marcar esta como a certa)"
+28/11/2026,09:05,story,auto,story-tdah-convivencia.jpg,,,,,publicado,18133497104309659,teste do robô,
+28/11/2026,11:30,story,rascunho,2811-story-quiz.jpg,,,,,lembrete enviado,,"Figurinha de QUIZ: ""Conseguir se concentrar no que gosta descarta TDAH?"" Opções: Descarta · Não descarta (marcar esta como a certa)",
 28/11/2026,12:00,carrossel,rascunho,2811-carrossel-convivencia-1.jpg;2811-carrossel-convivencia-2.jpg;2811-carrossel-convivencia-3.jpg;2811-carrossel-convivencia-4.jpg;2811-carrossel-convivencia-5.jpg;2811-carrossel-convivencia-6.jpg;2811-carrossel-convivencia-7.jpg;2811-carrossel-convivencia-8.jpg,"Na convivência, o que mais pesa nem sempre é a falta de foco.
 
 O que está nas telas pode aparecer junto do TDAH, mas não basta para dizer que é TDAH. O TDAH existe, e o que o caracteriza é desatenção, inquietação e impulsividade desde cedo, em mais de um lugar, com prejuízo. Mas só uma avaliação define, e eu começo pela história.
@@ -18,8 +18,8 @@ Em emergência: SAMU 192 · CVV 188.
 #tdah #tdahadulto #saudemental #salvador
 
 Saúde mental, seu cuidado principal!
-Dr. Pedro Henrique Neves Fernandes · Médico · CRM-BA 38705",,,,lembrete enviado,,"Adicionar a música antes de publicar. Slides da edição 4.0 (sem selo de IA), importados do Drive em 28/11."
-28/11/2026,18:00,story,rascunho,2811-story-agendar.jpg,,,https://www.drpedrohnfernandes.com/#schedule,,lembrete enviado,,"Texto da figurinha de link: ""Agendar"""
+Dr. Pedro Henrique Neves Fernandes · Médico · CRM-BA 38705",,,,lembrete enviado,,"Adicionar a música antes de publicar. Slides da edição 4.0 (sem selo de IA), importados do Drive em 28/11.",
+28/11/2026,18:00,story,rascunho,2811-story-agendar.jpg,,,https://www.drpedrohnfernandes.com/#schedule,,lembrete enviado,,"Texto da figurinha de link: ""Agendar""",
 28/11/2026,19:00,reel,auto,2811-reel-alem-da-receita.mp4,"TDAH além da receita: o que realmente ajuda? 🧠
 
 A atualização do Consenso Mundial sobre TDAH reforça que a medicação, quando indicada, segue como primeira linha para os sintomas centrais. Mas não é a única ferramenta:
@@ -39,8 +39,8 @@ Atendimento online e presencial · WhatsApp (71) 98156-9522
 Saúde mental, seu cuidado principal!
 Dr. Pedro Henrique Neves Fernandes · Médico · CRM-BA 38705
 
-#TDAH #TDAHadulto #saudemental #TCC #Salvador",2811-reel-alem-da-receita-capa.jpg,,,publicado,18115840454576334,Edição 4.0 60s v2 (72 s). Pedido pelo Dr. Pedro em 28/11.
-29/11/2026,11:30,story,auto,2911-story-manha.jpg,,,,,publicado,18090720578710215,"Resposta do quiz, versão v2 do Drive (29/11)"
+#TDAH #TDAHadulto #saudemental #TCC #Salvador",2811-reel-alem-da-receita-capa.jpg,,,publicado,18115840454576334,Edição 4.0 60s v2 (72 s). Pedido pelo Dr. Pedro em 28/11.,
+29/11/2026,11:30,story,auto,2911-story-manha.jpg,,,,,publicado,18090720578710215,"Resposta do quiz, versão v2 do Drive (29/11)",
 29/11/2026,19:00,reel,auto,2911-reel-interromper.mp4,"Interromper nem sempre é falta de educação.
 
 Tem gente que completa a sua frase. E tem gente que passa a conversa inteira se segurando para não cortar.
@@ -64,8 +64,8 @@ Cenas ilustrativas.
 #tdah #tdahadulto #saudemental #salvador
 
 Saúde mental, seu cuidado principal!
-Dr. Pedro Henrique Neves Fernandes · Médico · CRM-BA 38705",2911-reel-interromper-capa.jpg,,,publicado,17894738394458124,Reels 4. O primeiro comentário fixo não sai pela API
-30/11/2026,18:20,story,auto,3011-story-hoje-19h.jpg,,,,,publicado,18103361423400337,Story de terça antecipado para segunda a pedido do Dr. Pedro
+Dr. Pedro Henrique Neves Fernandes · Médico · CRM-BA 38705",2911-reel-interromper-capa.jpg,,,publicado,17894738394458124,Reels 4. O primeiro comentário fixo não sai pela API,
+30/11/2026,18:20,story,auto,3011-story-hoje-19h.jpg,,,,,publicado,18103361423400337,Story de terça antecipado para segunda a pedido do Dr. Pedro,
 30/11/2026,19:00,reel,auto,3011-reel-nenhum-exame.mp4,"Nenhum exame de sangue, de imagem ou teste online fecha diagnóstico de TDAH. O que fecha é uma avaliação cuidadosa da sua história. Na primeira consulta, eu reservo cerca de uma hora para isso.
 
 Teste online não é consulta online: na teleconsulta, a avaliação é a mesma, com tempo e escuta.
@@ -76,7 +76,7 @@ Você já fez teste online de TDAH? Conta aqui o que deu 👇🌿
 
 Dr. Pedro H. N. Fernandes · Médico · CRM-BA 38705
 
-#tdah #tdahadulto #diagnostico #saudemental #salvador",3011-reel-nenhum-exame-capa.jpg,,,publicado,18409453207200817,"Reel de terça (Nenhum exame, edição 4.0 v2) antecipado para segunda; capa produzida em 30/11"
+#tdah #tdahadulto #diagnostico #saudemental #salvador",3011-reel-nenhum-exame-capa.jpg,,,publicado,18409453207200817,"Reel de terça (Nenhum exame, edição 4.0 v2) antecipado para segunda; capa produzida em 30/11",
 01/12/2026,19:40,reel,auto,0112-reel-ia-bem-na-escola.mp4,"""Ia bem na escola, só tirava 8, 9 e 10. Então não pode ser TDAH."" Mito.
 
 Eu não pergunto só a nota. Pergunto quanto custou aquela nota. Tem nota boa que custou horas e horas a mais de estudo, lidas e relidas, com muita angústia e ansiedade pela dificuldade de concentração. Só isso não é TDAH: é uma das coisas que eu pergunto.
@@ -100,7 +100,7 @@ Cenas ilustrativas.
 #tdah #tdahadulto #saudemental #salvador
 
 Saúde mental, seu cuidado principal!
-Dr. Pedro Henrique Neves Fernandes · Médico · CRM-BA 38705",0112-reel-ia-bem-na-escola-capa.jpg,,,publicado,18028829105869194,"Reels Ia bem na escola, edição 4.0 v4"
+Dr. Pedro Henrique Neves Fernandes · Médico · CRM-BA 38705",0112-reel-ia-bem-na-escola-capa.jpg,,,publicado,18028829105869194,"Reels Ia bem na escola, edição 4.0 v4",
 03/12/2026,19:00,reel,auto,0312-reel-centanafadina.mp4,"Os Estados Unidos aprovaram um remédio novo para TDAH. Ele ainda não está disponível no Brasil.
 
 Em julho de 2026, a agência americana (FDA) aprovou a centanafadina para TDAH em adultos e em crianças a partir de 6 anos. Os remédios mais usados hoje agem em dois mensageiros do cérebro: a dopamina e a noradrenalina. Ela age nesses dois e também na serotonina. É o primeiro remédio aprovado para TDAH com esse mecanismo.
@@ -122,7 +122,7 @@ Fonte: Pharmacy Times, 03/08/2026, sobre a aprovação divulgada em 24/07/2026. 
 #tdah #tdahadulto #saudemental #salvador
 
 Saúde mental, seu cuidado principal!
-Dr. Pedro Henrique Neves Fernandes · Médico · CRM-BA 38705",0312-reel-centanafadina-capa.jpg,,,em espera: ajustes no vídeo,,"Reels Centanafadina, edição 4.0 v1 (90 s), trocado a pedido do Dr. Pedro em 03/12 às 18h41"
+Dr. Pedro Henrique Neves Fernandes · Médico · CRM-BA 38705",0312-reel-centanafadina-capa.jpg,,,em espera: ajustes no vídeo,,"Reels Centanafadina, edição 4.0 v1 (90 s), trocado a pedido do Dr. Pedro em 03/12 às 18h41",
 03/12/2026,19:00,reel,auto,0312-reel-paracetamol.mp4,"Tomou paracetamol na gravidez? Antes de se culpar pelo TDAH do seu filho, leia isto.
 
 Essa história rodou o mundo. A atualização de 2026 do consenso da Federação Mundial de TDAH foi aos melhores estudos. Quando os pesquisadores compararam irmãos, um exposto ao paracetamol na gestação e o outro não, a associação praticamente desapareceu. O mesmo aconteceu com antibióticos na gravidez.
@@ -144,85 +144,85 @@ Fonte: Faraone SV e cols. The World Federation of ADHD International Consensus S
 #tdah #gravidez #maternidade #saudemental #salvador
 
 Saúde mental, seu cuidado principal!
-Dr. Pedro Henrique Neves Fernandes · Médico · CRM-BA 38705",0312-reel-paracetamol-capa.jpg,,,publicado,17984149152136863,"Reels Paracetamol na gravidez (edição 4.0 v2), legenda da agenda de 30/11; pedido do Dr. Pedro em 03/12"
+Dr. Pedro Henrique Neves Fernandes · Médico · CRM-BA 38705",0312-reel-paracetamol-capa.jpg,,,publicado,17984149152136863,"Reels Paracetamol na gravidez (edição 4.0 v2), legenda da agenda de 30/11; pedido do Dr. Pedro em 03/12",
 09/12/2026,12:30,threads,auto,,"Eu não receito férias para esgotamento.
 
 Se férias resolvessem tudo, janeiro seria o mês mais leve do ano. Descansar é válido, mas, se você volta para o mesmo lugar do mesmo jeito, o cansaço volta junto.
 
 No consultório eu pergunto três coisas: o que mais te desgasta? O que é seu e ficou para trás? O que dá para mudar, e o que não dá?
 
-Qual dessas três é a mais difícil de responder para você?",,,,,,Threads: Eu não receito férias (adaptado do Instagram)
+Qual dessas três é a mais difícil de responder para você?",,,,,,Threads: Eu não receito férias (adaptado do Instagram),
 11/12/2026,12:30,threads,auto,,"O chefe chama para conversar e você já se vê demitido. Alguém atrasa e você já imagina um acidente.
 
 Isso tem nome: pensamento catastrófico. Costuma vir com a ruminação, a mesma cena repetindo na cabeça sem chegar a lugar nenhum.
 
 Não é pessimismo nem fraqueza. Quando dura meses e toma conta do dia, merece avaliação.
 
-Qual foi o último pior cenário que a sua cabeça inventou?",,,,,,Threads: Pior cenário (adaptado do Instagram)
+Qual foi o último pior cenário que a sua cabeça inventou?",,,,,,Threads: Pior cenário (adaptado do Instagram),
 12/12/2026,12:30,threads,auto,,"Mexer na pele até machucar tem nome.
 
 Cutucar uma espinha, a cutícula, uma casquinha, e só perceber quando já sangrou. Às vezes vem com alívio na hora e vergonha depois.
 
 Chama dermatilomania. Não é mania nem falta de força de vontade, e tem tratamento.
 
-Você conhecia esse nome?",,,,,,Threads: Dermatilomania (adaptado do Instagram)
+Você conhecia esse nome?",,,,,,Threads: Dermatilomania (adaptado do Instagram),
 04/12/2026,12:30,threads,auto,,"Irritabilidade também é sintoma.
 
 Todo mundo tem dia de pavio curto. Mas, quando coisa pequena vira raiva intensa com frequência, vale olhar com mais atenção.
 
 Ela aparece na depressão (em homens e adolescentes, muitas vezes mais como irritação do que como tristeza), na ansiedade, no TDAH, no transtorno bipolar, no TDPM e no uso de álcool. E a falta de sono piora tudo.
 
-Irritabilidade tem causa e tem tratamento. Você anda com o pavio mais curto?",,,,publicado,18140278849571444,Threads: Irritabilidade também é sintoma (adaptado do Instagram)
+Irritabilidade tem causa e tem tratamento. Você anda com o pavio mais curto?",,,,publicado,18140278849571444,Threads: Irritabilidade também é sintoma (adaptado do Instagram),
 05/12/2026,12:30,threads,auto,,"1/ TOC egodistônico ou egossintônico? Parece termo de prova, mas ajuda a entender por que tanta gente demora a pedir ajuda.
 
 Egodistônico: o pensamento e o ritual parecem estranhos, contra quem você é. A pessoa sofre e queria parar. É o jeito mais comum de viver o TOC.
 ---
 2/ Egossintônico: o ritual parece fazer sentido e combina com o ""jeito de ser"". Por isso a pessoa não enxerga o problema e demora mais a procurar avaliação.
 
-Nos dois casos, TOC tem tratamento. Você já tinha ouvido esses nomes?",,,,,,Threads: TOC egodistônico x egossintônico (adaptado do Instagram)
+Nos dois casos, TOC tem tratamento. Você já tinha ouvido esses nomes?",,,,,,Threads: TOC egodistônico x egossintônico (adaptado do Instagram),
 06/12/2026,12:30,threads,auto,,"Você já sentiu que ia morrer, mas os exames não mostraram nada?
 
 A crise de pânico é real, assusta muito e tem explicação. O coração dispara, falta o ar e vem a certeza de que algo grave está acontecendo. Em poucos minutos chega no pico e passa.
 
 Na primeira crise, procure atendimento para descartar outras causas. Se as crises se repetem, tem tratamento.
 
-Você já passou por isso?",,,,,,Threads: Já sentiu que ia morrer? (adaptado do Instagram)
+Você já passou por isso?",,,,,,Threads: Já sentiu que ia morrer? (adaptado do Instagram),
 14/12/2026,12:30,threads,auto,,"1/ Antidepressivo vicia? Não do jeito que muita gente pensa. Ele não dá fissura nem faz a pessoa buscar doses maiores por prazer.
 ---
 2/ Mas parar de repente pode causar a síndrome de descontinuação: tontura, sensação de choquinhos, sonhos vívidos, irritação e mal-estar parecido com gripe. Não é vício, e nem sempre é recaída.
 
-Nunca pare por conta própria. A retirada é planejada com o seu médico.",,,,,,Threads: Antidepressivo vicia? (adaptado do Instagram)
+Nunca pare por conta própria. A retirada é planejada com o seu médico.",,,,,,Threads: Antidepressivo vicia? (adaptado do Instagram),
 15/12/2026,12:30,threads,auto,,"1/ Ter uma crise de pânico não significa ter transtorno de pânico. Muita gente vai ter uma crise assim pelo menos uma vez na vida.
 ---
 2/ O transtorno é quando o pânico começa a mudar a sua vida: as crises voltam sem aviso, fica o medo da próxima, você passa a evitar lugares, e o trabalho e as relações sofrem.
 
 Psicoterapia e, quando indicado, medicação ajudam a retomar a rotina. Você conhecia essa diferença?
 ---
-3/ Agendamento no link do perfil. Dr. Pedro Fernandes · Médico · CRM-BA 38705",,,,,,Threads: Crise de pânico não é transtorno de pânico (adaptado do Instagram)
+3/ Agendamento no link do perfil. Dr. Pedro Fernandes · Médico · CRM-BA 38705",,,,,,Threads: Crise de pânico não é transtorno de pânico (adaptado do Instagram),
 16/12/2026,12:30,threads,auto,,"Arrancar fios, cutucar a pele, roer as unhas, morder a bochecha. Muita gente chama de mania.
 
 Quando você tenta parar e não consegue, quando deixa marca ou traz sofrimento, pode ser um transtorno. E tem tratamento, que começa entendendo o seu hábito.
 
-Qual desses você faz sem perceber?",,,,,,Threads: Hábitos que não são só mania (adaptado do Instagram)
+Qual desses você faz sem perceber?",,,,,,Threads: Hábitos que não são só mania (adaptado do Instagram),
 17/12/2026,12:30,threads,auto,,"""É frescura."" ""Remédio vicia."" ""Nunca vou melhorar."" Quantas dessas você já ouviu sobre pânico?
 
 Frescura não é: o transtorno é real, e os sintomas no corpo também. A crise assusta muito, mas não mata. Na primeira, procure atendimento para descartar causas físicas.
 
-Quanto tempo dura o tratamento é combinado com o seu médico, caso a caso. E o pânico tem tratamento.",,,,,,Threads: Mitos sobre o pânico (adaptado do Instagram)
+Quanto tempo dura o tratamento é combinado com o seu médico, caso a caso. E o pânico tem tratamento.",,,,,,Threads: Mitos sobre o pânico (adaptado do Instagram),
 18/12/2026,12:30,threads,auto,,"Pensamento que chega sem pedir licença e vai contra tudo o que você acredita. É isso que assusta tanto no TOC.
 
 Ter um pensamento não é desejar aquilo, nem agir de acordo. O sofrimento que ele causa mostra o quanto ele vai contra quem você é.
 
 Muita gente passa anos sem contar para ninguém, por vergonha. TOC tem tratamento, e só uma avaliação define.
 
-Você sabia que ter o pensamento não é querer aquilo?",,,,,,Threads: TOC egodistônico (adaptado do Instagram)
+Você sabia que ter o pensamento não é querer aquilo?",,,,,,Threads: TOC egodistônico (adaptado do Instagram),
 19/12/2026,12:30,threads,auto,,"Já sentiu que precisava sair de um lugar e não tinha como?
 
 Na agorafobia, o medo não é do lugar. É de ficar preso ou sem ajuda se passar mal: fila, trânsito, túnel, ônibus, multidão.
 
 Quando o medo começa a decidir aonde você vai, a vida vai ficando pequena. Agorafobia tem tratamento.
 
-Qual lugar você evita por isso?",,,,,,Threads: Agorafobia (adaptado do Instagram)
+Qual lugar você evita por isso?",,,,,,Threads: Agorafobia (adaptado do Instagram),
 20/12/2026,12:30,threads,auto,,"Tem gente que recusa uma promoção por causa de uma reunião de 10 minutos.
 
 Não é falta de capacidade nem timidez. Pode ser ansiedade social: o medo intenso de ser avaliado e julgado. A pessoa treme, acha que todo mundo está vendo e treme mais.
@@ -231,35 +231,35 @@ Timidez é ficar sem graça numa festa. Ansiedade social começa dias antes, faz
 
 Você já deixou de fazer algo por esse medo?
 ---
-Agendamento no link do perfil. Dr. Pedro Fernandes · Médico · CRM-BA 38705",,,,,,Threads: Timidez ou ansiedade social? (adaptado do Instagram)
+Agendamento no link do perfil. Dr. Pedro Fernandes · Médico · CRM-BA 38705",,,,,,Threads: Timidez ou ansiedade social? (adaptado do Instagram),
 21/12/2026,12:30,threads,auto,,"Faça o teste: grite o seu nome dentro da cabeça. Agora sussurre.
 
 Você mudou o volume de uma voz que não faz som nenhum. A mente cria o que não está ali, e usa a mesma capacidade para construir catástrofes que ainda não aconteceram.
 
 Quando o pensamento passa a ser vivido como fato, a clínica chama de fusão cognitiva. Observar os pensamentos sem obedecer a todos é uma habilidade, e dá para treinar.
 
-Pensamento não é sentença.",,,,,,Threads: Fusão cognitiva (adaptado do Instagram)
+Pensamento não é sentença.",,,,,,Threads: Fusão cognitiva (adaptado do Instagram),
 22/12/2026,12:30,threads,auto,,"Quando foi a última vez que alguém perguntou como VOCÊ está?
 
 Quem cuida do pai, da mãe ou de um filho escuta essa pergunta o tempo todo, mas sempre sobre o outro. E vai seguindo, com cansaço, sono picado e culpa só de pensar em reclamar.
 
 Amar alguém e estar esgotado podem existir ao mesmo tempo.
 
-Então eu te pergunto: como você está, de verdade?",,,,,,Threads: Como VOCÊ está? (adaptado do Instagram)
+Então eu te pergunto: como você está, de verdade?",,,,,,Threads: Como VOCÊ está? (adaptado do Instagram),
 23/12/2026,12:30,threads,auto,,"Arranca fios do cabelo, da barba ou da sobrancelha sem conseguir parar?
 
 Isso tem nome: tricotilomania. Não é mania nem falta de força de vontade. É um transtorno real, que atinge cerca de 2 em cada 100 pessoas.
 
 Tem tratamento: terapia com treino de reversão de hábitos e, quando indicado, medicação.
 
-Você conhecia esse nome?",,,,,,Threads: Tricotilomania (adaptado do Instagram)
+Você conhecia esse nome?",,,,,,Threads: Tricotilomania (adaptado do Instagram),
 24/12/2026,12:30,threads,auto,,"""Tenho TOC, gosto de tudo arrumado."" Não é bem assim.
 
 TOC é pensamento intrusivo que gera muita angústia e ritual feito para aliviar. Os temas variam muito, não é só limpeza.
 
 Não existe ""ser um pouco TOC"". E força de vontade sozinha não resolve, mas o tratamento ajuda.
 
-Qual desses mitos você já ouviu?",,,,,,Threads: TOC não é mania de organização (adaptado do Instagram)
+Qual desses mitos você já ouviu?",,,,,,Threads: TOC não é mania de organização (adaptado do Instagram),
 25/12/2026,12:30,threads,auto,,"1/ Teve uma crise de pânico? Quatro coisas que ajudam na hora, depois que um médico já descartou outras causas:
 ---
 2/ Reconheça: ""é uma crise de pânico"".
@@ -272,14 +272,14 @@ Repita a respiração no seu ritmo, contando até 4 ou 5.
 ---
 3/ Isso ajuda na hora, mas não substitui tratamento. Quando as crises se repetem, psicoterapia, sono, atividade física e, quando indicado, medicação fazem diferença.
 
-Salva para lembrar quando precisar.",,,,,,Threads: Teve uma crise de pânico? Faça isso (adaptado do Instagram)
+Salva para lembrar quando precisar.",,,,,,Threads: Teve uma crise de pânico? Faça isso (adaptado do Instagram),
 26/12/2026,12:30,threads,auto,,"Desmarcar em cima da hora. Só ir se alguém for junto. Sentar sempre perto da porta.
 
 Fugir do que dá ansiedade alivia na hora. Mas o cérebro aprende que ""fugir funciona"" e nunca descobre que você daria conta. Na próxima, o medo vem maior.
 
 A saída não é se jogar de vez. É em degraus, do mais fácil para o mais difícil, com acompanhamento.
 
-Qual situação você mais evita?",,,,,,Threads: Evitação (adaptado do Instagram)
+Qual situação você mais evita?",,,,,,Threads: Evitação (adaptado do Instagram),
 27/12/2026,12:30,threads,auto,,"1/ Descansar não é abandonar. Sentir raiva não faz de você uma pessoa ruim. Pedir ajuda não é fraqueza.
 
 Quem cuida de alguém carrega, além do cansaço, uma culpa enorme. Quatro passos para cuidar de quem cuida:
@@ -294,26 +294,26 @@ Cuidar da própria saúde: sono, alimentação e os exames que ficaram para depo
 ---
 3/ Quando o cansaço vira tristeza, insônia ou ansiedade quase todos os dias, é hora de procurar ajuda profissional.
 
-Agendamento no link do perfil. Dr. Pedro Fernandes · Médico · CRM-BA 38705",,,,,,Threads: Quem cuida também precisa de cuidado (adaptado do Instagram)
+Agendamento no link do perfil. Dr. Pedro Fernandes · Médico · CRM-BA 38705",,,,,,Threads: Quem cuida também precisa de cuidado (adaptado do Instagram),
 28/12/2026,12:30,threads,auto,,"Cansaço passa com descanso. Esgotamento, não.
 
 Você dorme o fim de semana inteiro e, na segunda, acorda como se não tivesse dormido. E já não é só o corpo: é a vontade que sumiu.
 
 No burnout eu procuro três coisas: energia no chão, o trabalho que fazia sentido virando peso e a sensação de render menos por mais que se esforce. E pergunto: longe do trabalho, alivia?
 
-Você reconhece alguma dessas?",,,,,,Threads: Cansaço x esgotamento (adaptado do Instagram)
+Você reconhece alguma dessas?",,,,,,Threads: Cansaço x esgotamento (adaptado do Instagram),
 29/12/2026,12:30,threads,auto,,"""Se eu não conferir tudo, eu não durmo."" Muita gente chama isso de ansiedade.
 
 Na ansiedade generalizada, a preocupação pula de assunto: família, trabalho, contas. No TOC, é um pensamento que invade e bate sempre na mesma tecla. A pessoa confere, alivia um minuto e começa tudo de novo.
 
-Quando toma horas do dia ou atrapalha a vida, vale uma avaliação. O diagnóstico muda, e o tratamento também.",,,,,,Threads: Pode ser TOC (adaptado do Instagram)
+Quando toma horas do dia ou atrapalha a vida, vale uma avaliação. O diagnóstico muda, e o tratamento também.",,,,,,Threads: Pode ser TOC (adaptado do Instagram),
 30/12/2026,12:30,threads,auto,,"Burnout ou ansiedade generalizada? Eu começo por uma pergunta: na folga, o peso fica no trabalho ou vai com você para todo lugar?
 
 No burnout, longe do trabalho costuma haver algum alívio. Na ansiedade generalizada, a preocupação se espalha por vários assuntos e vai junto nas férias.
 
 Os sinais se misturam e os dois podem vir juntos. Por isso diagnóstico não sai de lista de sintomas.
 
-Na sua folga, o peso fica ou vai junto?",,,,,,Threads: Burnout ou ansiedade generalizada? (adaptado do Instagram)
+Na sua folga, o peso fica ou vai junto?",,,,,,Threads: Burnout ou ansiedade generalizada? (adaptado do Instagram),
 10/12/2026,19:30,threads,auto,2811-reel-alem-da-receita.mp4,"1/ TDAH: o que ajuda além da receita? A atualização do consenso mundial sobre TDAH trouxe alguns pontos. Um fio:
 ---
 2/ A medicação, quando indicada, segue como primeira linha para os sintomas centrais.
@@ -322,90 +322,90 @@ No adulto, a terapia cognitivo-comportamental para organização, planejamento e
 ---
 3/ Ômega 3, probióticos e antioxidantes não superaram o placebo. Não use suplemento por conta própria: converse com seu médico.
 
-Esporte, dança ou luta: qual é o seu?",,,,,,Threads: TDAH além da receita (adaptado do Instagram) — adiantado de 31/12/2026 12:30 a pedido do Dr. Pedro em 04/12
+Esporte, dança ou luta: qual é o seu?",,,,,,Threads: TDAH além da receita (adaptado do Instagram) — adiantado de 31/12/2026 12:30 a pedido do Dr. Pedro em 04/12,
 08/12/2026,19:30,threads,auto,,"""Até que é inteligente, mas não se esforça."" Quanta gente escutou isso a vida inteira?
 
 É rótulo. Atenção não é só força de vontade: tem gente que se esforça muito e a atenção não obedece. Quando vem desde cedo e atrapalha a vida, é motivo para investigar TDAH, ou outra coisa, como ansiedade ou depressão.
 
-Ninguém resolve com bronca o que precisa de avaliação.",,,,,,"Threads: Inteligente, mas não se esforça (adaptado do Instagram) — adiantado de 01/01/2027 12:30 a pedido do Dr. Pedro em 04/12"
+Ninguém resolve com bronca o que precisa de avaliação.",,,,,,"Threads: Inteligente, mas não se esforça (adaptado do Instagram) — adiantado de 01/01/2027 12:30 a pedido do Dr. Pedro em 04/12",
 09/12/2026,19:30,threads,auto,,"""É só relaxar."" O corpo para, mas a cabeça não.
 
 No adulto, às vezes a inquietação é por dentro. Tem cabeça que pula de assunto e tem cabeça presa na mesma situação. As duas cansam.
 
 Pode ser TDAH, pode ser ansiedade, ou os dois. Eu começo pela história e pelo sono, porque sono ruim piora a atenção de qualquer um.
 
-A sua é a que pula ou a que prende?",,,,,,Threads: A cabeça não desliga (adaptado do Instagram) — adiantado de 02/01/2027 12:30 a pedido do Dr. Pedro em 04/12
+A sua é a que pula ou a que prende?",,,,,,Threads: A cabeça não desliga (adaptado do Instagram) — adiantado de 02/01/2027 12:30 a pedido do Dr. Pedro em 04/12,
 03/01/2027,12:30,threads,auto,,"Antes de falar em burnout, eu faço seis perguntas:
 
 Na folga, alivia? Desde quando? O que você deixou de fazer por você? Como está o seu sono? A graça sumiu só no trabalho ou em tudo? O que dá para mudar, e o que não dá?
 
 Esgotamento, depressão, ansiedade e sono ruim se parecem por fora, e o cuidado muda em cada caso. Responder não é diagnóstico.
 ---
-Agendamento no link do perfil. Dr. Pedro Fernandes · Médico · CRM-BA 38705",,,,,,Threads: Seis perguntas antes de falar em burnout (adaptado do Instagram)
+Agendamento no link do perfil. Dr. Pedro Fernandes · Médico · CRM-BA 38705",,,,,,Threads: Seis perguntas antes de falar em burnout (adaptado do Instagram),
 04/01/2027,12:30,threads,auto,,"A ansiedade é a primeira causa de afastamento do trabalho por saúde mental no Brasil: mais de 74 mil afastamentos só no primeiro semestre de 2026, segundo levantamento com dados do INSS.
 
 Ninguém chega ao afastamento de um dia para o outro. Antes vêm meses de cabeça que não desliga, sono ruim, tensão e irritação.
 
-Não espere chegar lá para procurar uma avaliação.",,,,,,Threads: Ansiedade e afastamento do trabalho (adaptado do Instagram)
+Não espere chegar lá para procurar uma avaliação.",,,,,,Threads: Ansiedade e afastamento do trabalho (adaptado do Instagram),
 05/01/2027,12:30,threads,auto,,"Você já mudou o caminho só para não passar na frente do trabalho?
 
 Peito acelerado ao acordar, enjoo no trajeto, aperto só de entrar. Aí começa o desvio: faltar à reunião, não abrir o e-mail.
 
 Desviar alivia na hora, mas ensina à mente que ali tem perigo. O medo cresce e o desvio vira hábito.
 
-Não é falta de vontade de trabalhar. Pode ser esgotamento, ansiedade ou depressão. Só uma avaliação define.",,,,,,Threads: Mudou o caminho para não passar no trabalho (adaptado do Instagram)
+Não é falta de vontade de trabalhar. Pode ser esgotamento, ansiedade ou depressão. Só uma avaliação define.",,,,,,Threads: Mudou o caminho para não passar no trabalho (adaptado do Instagram),
 05/12/2026,19:30,threads,auto,,"Nem toda falta de foco é TDAH. E nem todo TDAH parece falta de foco.
 
 Falta de foco é queixa, não diagnóstico. Sono ruim, ansiedade, depressão, esgotamento, álcool e telas tiram a atenção, e muitas vezes vêm junto com o TDAH.
 
 TDAH existe e começa cedo na vida. Só uma avaliação define.
 
-Qual desses mais rouba o seu foco?",,,,,,Threads: Nem toda falta de foco é TDAH (adaptado do Instagram) — adiantado de 06/01/2027 12:30 a pedido do Dr. Pedro em 04/12
+Qual desses mais rouba o seu foco?",,,,,,Threads: Nem toda falta de foco é TDAH (adaptado do Instagram) — adiantado de 06/01/2027 12:30 a pedido do Dr. Pedro em 04/12,
 07/12/2026,19:30,threads,auto,2911-reel-interromper.mp4,"Interromper nem sempre é falta de educação.
 
 Tem gente que completa a sua frase. E tem gente que passa a conversa inteira se segurando para não cortar.
 
 Pode ser ansiedade, empolgação, cansaço. No TDAH, vem desde cedo e atrapalha em mais de um lugar. Só uma avaliação define.
 
-E explicar não é desculpar: quem cortou ainda deve um ""desculpa, continua"". Você é de interromper ou de se segurar?",,,,,,Threads: Interromper nem sempre é falta de educação (adaptado do Instagram) — adiantado de 07/01/2027 12:30 a pedido do Dr. Pedro em 04/12
+E explicar não é desculpar: quem cortou ainda deve um ""desculpa, continua"". Você é de interromper ou de se segurar?",,,,,,Threads: Interromper nem sempre é falta de educação (adaptado do Instagram) — adiantado de 07/01/2027 12:30 a pedido do Dr. Pedro em 04/12,
 06/12/2026,19:30,threads,auto,0112-reel-ia-bem-na-escola.mp4,"""Ia bem na escola, então não pode ser TDAH."" Mito.
 
 Eu não pergunto só a nota. Pergunto quanto custou aquela nota: horas a mais de estudo, lido e relido, com angústia pela dificuldade de concentrar.
 
 O diagnóstico não pede boletim vermelho. Pede sintomas desde cedo, que atrapalham em mais de um lugar. E nota ruim também não confirma nada. Só uma avaliação define.
 
-Você já ouviu isso?",,,,,,"Threads: Ia bem na escola, então não é TDAH? (adaptado do Instagram) — adiantado de 08/01/2027 12:30 a pedido do Dr. Pedro em 04/12"
+Você já ouviu isso?",,,,,,"Threads: Ia bem na escola, então não é TDAH? (adaptado do Instagram) — adiantado de 08/01/2027 12:30 a pedido do Dr. Pedro em 04/12",
 09/01/2027,12:30,threads,auto,,"Se preocupar é normal. A preocupação faz você pagar a conta antes de vencer e se preparar para a reunião.
 
 O alerta é quando ela para de resolver e começa a mandar no seu dia: pula de assunto, fica grande demais para o problema, não para quando você manda e aparece na maior parte dos dias, há pelo menos seis meses.
 
 Aí pode ser ansiedade generalizada. Só uma avaliação define, e tem tratamento.
 
-Você se considera uma pessoa preocupada?",,,,,,Threads: Se preocupar é normal (adaptado do Instagram)
+Você se considera uma pessoa preocupada?",,,,,,Threads: Se preocupar é normal (adaptado do Instagram),
 10/01/2027,12:30,threads,auto,,"Você abre o arquivo. Dez minutos depois, está na cozinha olhando pro nada.
 
 Não começar é uma coisa. Não querer é outra. Tem gente que quer muito e trava na largada.
 
 Travar de vez em quando faz parte. Eu investigo se vem desde cedo e se atrapalha em mais de um lugar. Pode ser TDAH, esgotamento, ansiedade ou depressão. Só uma avaliação define.
 
-Qual tarefa você está adiando hoje?",,,,,,Threads: Você abre o arquivo... (adaptado do Instagram)
+Qual tarefa você está adiando hoje?",,,,,,Threads: Você abre o arquivo... (adaptado do Instagram),
 04/12/2026,19:30,threads,auto,,"O teste da internet deu TDAH. E agora?
 
 Nenhum teste online, exame de sangue ou de imagem fecha esse diagnóstico. Eu faço seis perguntas: desde quando? Em quantos lugares? Para onde a cabeça vai? Como está o seu sono? Quanto a tela te interrompe? O que isso já te custou?
 
 TDAH, ansiedade, sono ruim e excesso de tela se parecem por fora. Responder não é diagnóstico.
 ---
-Agendamento no link do perfil. Dr. Pedro Fernandes · Médico · CRM-BA 38705",,,,publicado,18134899840828217;17897191617618030,Threads: O teste da internet deu TDAH (adaptado do Instagram) — adiantado de 11/01/2027 12:30 a pedido do Dr. Pedro em 04/12
+Agendamento no link do perfil. Dr. Pedro Fernandes · Médico · CRM-BA 38705",,,,publicado,18134899840828217;17897191617618030,Threads: O teste da internet deu TDAH (adaptado do Instagram) — adiantado de 11/01/2027 12:30 a pedido do Dr. Pedro em 04/12,
 03/12/2026,20:00,threads,auto,,"Oi, Threads. Sou o Pedro, médico em Salvador, preceptor de psiquiatria.
 
 Por aqui vou conversar sobre ansiedade, TDAH, esgotamento e aquilo que começa como hábito e vira prisão: apostas, celular, álcool.
 
 Sem diagnóstico pela internet e sem fórmula pronta. Só conversa honesta sobre saúde mental.
 
-Me conta: que assunto você quer ver primeiro?",,,,publicado,18081920216566073,Threads semana 1: Apresentação
+Me conta: que assunto você quer ver primeiro?",,,,publicado,18081920216566073,Threads semana 1: Apresentação,
 07/12/2026,12:30,threads,auto,,"Pergunta honesta: qual aplicativo você abre sem nem perceber que abriu?
 ---
-Pergunto porque essa semana vou falar aqui sobre quando o hábito deixa de ser escolha. Responde aí que eu leio todas.",,,,,,Threads semana 1: Pergunta celular
+Pergunto porque essa semana vou falar aqui sobre quando o hábito deixa de ser escolha. Responde aí que eu leio todas.",,,,,,Threads semana 1: Pergunta celular,
 08/12/2026,12:30,threads,auto,,"1/ Você não aposta mais para ganhar. Aposta para recuperar o que perdeu.
 
 Esse é um dos sinais que mais escuto no consultório. Um fio:
@@ -420,29 +420,29 @@ Não é falta de caráter. Tem tratamento, e só uma avaliação define.
 ---
 4/ Um passo que ajuda hoje: ative a autoexclusão e o limite de depósito na plataforma, e bloqueie os apps de aposta no celular.
 
-Se quiser conversar, o agendamento está no link do perfil. Dr. Pedro Fernandes · Médico · CRM-BA 38705",,,,,,Threads semana 1: Fio bets
+Se quiser conversar, o agendamento está no link do perfil. Dr. Pedro Fernandes · Médico · CRM-BA 38705",,,,,,Threads semana 1: Fio bets,
 10/12/2026,12:30,threads,auto,,"Você pegou o celular para ver a hora. Quarenta minutos depois, ainda não sabe que horas são.
 
 Rolar a tela não descansa. A cabeça sai mais cansada do que entrou.
 ---
 Nem todo uso alto é vício. O sinal é quando o celular rouba o seu sono e você não consegue diminuir, mesmo querendo.
 
-Uma mudança simples que eu sugiro: o celular dorme fora do quarto. Quem topa testar essa semana?",,,,,,Threads semana 1: Gancho celular
+Uma mudança simples que eu sugiro: o celular dorme fora do quarto. Quem topa testar essa semana?",,,,,,Threads semana 1: Gancho celular,
 13/12/2026,12:30,threads,auto,,"1/ Uma taça para desligar. Toda noite.
 
 Dezembro tem festa, e tudo bem. A pergunta que eu faço é outra: você consegue ficar sem?
 ---
 2/ O sinal de alerta é quando a bebida vira o único jeito de relaxar ou de dormir, e você precisa de mais para ter o mesmo efeito.
 
-E tem um detalhe: o álcool piora o sono e a ansiedade do dia seguinte. Sem julgamento. Só uma avaliação define.",,,,,,Threads semana 1: Fio álcool
+E tem um detalhe: o álcool piora o sono e a ansiedade do dia seguinte. Sem julgamento. Só uma avaliação define.",,,,,,Threads semana 1: Fio álcool,
 04/12/2026,19:00,reel,auto,0412-reel-meme-automacao.mp4,"Envia para seu amigo que está em parceria com o Claude.
 
 A gente sabe que a vida do médico é corrida e se dedicar às redes sociais leva um tempo! A inteligência artificial veio para cortar processos e afastar barreiras. E você já começou a usar?
 
 Dr. Pedro Henrique Neves Fernandes · Médico · CRM-BA 38705
 
-#claude #inteligenciaartificial #automacao #bastidores #salvador",0412-reel-meme-automacao-capa.jpg,,,publicado,18123173153047209,Meme automação 30s (Claude) v2; legenda começa com 'Envia para seu amigo' e capa feita em 04/12 a pedido do Dr. Pedro
-04/12/2026,20:05,threads,auto,3011-reel-nenhum-exame.mp4,"Gravei um vídeo sobre isso. Nenhum exame de sangue, de imagem ou teste online fecha diagnóstico de TDAH: o que fecha é uma avaliação cuidadosa da sua história. 👇",,,,,,Threads: Reel Nenhum exame como resposta ao post O teste da internet deu TDAH (pedido do Dr. Pedro em 04/12),17897191617618030
+#claude #inteligenciaartificial #automacao #bastidores #salvador",0412-reel-meme-automacao-capa.jpg,,,publicado,18123173153047209,Meme automação 30s (Claude) v2; legenda começa com 'Envia para seu amigo' e capa feita em 04/12 a pedido do Dr. Pedro,
+04/12/2026,20:05,threads,auto,3011-reel-nenhum-exame.mp4,"Gravei um vídeo sobre isso. Nenhum exame de sangue, de imagem ou teste online fecha diagnóstico de TDAH: o que fecha é uma avaliação cuidadosa da sua história. 👇",,,,publicado,18291364363291290,Threads: Reel Nenhum exame como resposta ao post O teste da internet deu TDAH (pedido do Dr. Pedro em 04/12),17897191617618030
 11/12/2026,19:30,threads,auto,0312-reel-paracetamol.mp4,"Tomou paracetamol na gravidez? Antes de se culpar pelo TDAH do seu filho, veja isto.
 
 Quando os estudos compararam irmãos, um exposto ao paracetamol na gestação e o outro não, a associação praticamente sumiu. Isso sugere que fatores da própria família, como a genética, explicam boa parte dessa ligação.
