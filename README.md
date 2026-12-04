@@ -81,6 +81,37 @@ Linha com tipo `youtube` sobe o vídeo como Short no canal do YouTube.
   API do YouTube (Google Cloud), com permissão `youtube.upload`
 - `FB_APP_ID` e `FB_APP_SECRET`: opcionais, para avisar antes do token vencer
 
+## TikTok (Reels viram rascunho)
+
+Todo dia, depois das 19h (horário da Bahia), o robô pega o Reel mais antigo
+que já saiu no Instagram e ainda não foi ao TikTok e manda para a caixa de
+entrada do TikTok. Você recebe a notificação no app, cola a legenda e publica.
+A legenda pronta chega num lembrete (issue) do GitHub.
+
+- O que já foi enviado fica em `tiktok.csv` (o robô preenche). Para reenviar
+  um Reel, apague a linha dele.
+- Só entram Reels com status `publicado` na agenda.
+- Mudar o horário: variável `TIKTOK_HORA` (ex.: `12:00`).
+- O TikTok aceita até 5 rascunhos pendentes por dia.
+- Por que rascunho: o TikTok só deixa app sem auditoria publicar direto em
+  conta privada, e não audita app feito para a própria conta.
+
+### Configurar uma vez
+
+1. Em developers.tiktok.com, crie um app (plataforma Web) com os produtos
+   **Login Kit** e **Content Posting API**, escopos `user.info.basic` e
+   `video.upload`. Cadastre um endereço de retorno (redirect URI) https.
+2. Segredos (Settings > Secrets and variables > Actions):
+   - `TIKTOK_CLIENT_KEY` e `TIKTOK_CLIENT_SECRET`: do app do TikTok
+   - `GH_PAT`: token do GitHub (fine-grained, só este repositório, permissão
+     *Secrets: read and write*), para o robô guardar o token do TikTok
+3. Variável (aba Variables): `TIKTOK_REDIRECT_URI`, igual à cadastrada no app.
+4. Actions > Conectar o TikTok > Run workflow, com o código vazio. Abra o link
+   que aparece no log, autorize e copie o valor de `code=` do endereço final.
+   Rode de novo colando esse código. Pronto: o segredo `TIKTOK_REFRESH_TOKEN`
+   é criado e o robô o renova sozinho.
+5. Teste: Actions > Levar Reels para o TikTok > Run workflow, com "Só simular".
+
 ## Testar sem publicar
 
 Aba Actions > Publicar no Instagram > Run workflow, com "Só simular" marcado.

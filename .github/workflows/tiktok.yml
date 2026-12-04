@@ -1,0 +1,58 @@
+name: Levar Reels para o TikTok
+
+on:
+  schedule:
+    - cron: "20 * * * *"   # confere de hora em hora; envia um Reel por dia
+  workflow_dispatch:
+    inputs:
+      simular:
+        description: "Só simular (não envia nada)"
+        type: boolean
+        default: true
+      forcar:
+        description: "Enviar agora, sem esperar o horário do dia"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+  issues: write
+
+concurrency:
+  group: tiktok
+  cancel-in-progress: false
+
+jobs:
+  tiktok:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install --quiet pynacl
+      - name: Enviar o Reel do dia
+        env:
+          TIKTOK_CLIENT_KEY: ${{ secrets.TIKTOK_CLIENT_KEY }}
+          TIKTOK_CLIENT_SECRET: ${{ secrets.TIKTOK_CLIENT_SECRET }}
+          TIKTOK_REFRESH_TOKEN: ${{ secrets.TIKTOK_REFRESH_TOKEN }}
+          TIKTOK_HORA: ${{ vars.TIKTOK_HORA }}
+          GH_PAT: ${{ secrets.GH_PAT }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          SIMULAR: ${{ inputs.simular && '1' || '' }}
+          FORCAR: ${{ inputs.forcar && '1' || '' }}
+        run: python robo/tiktok.py
+      - name: Salvar a fila
+        if: always() && !inputs.simular
+        run: |
+          git config user.name "robo-instagram"
+          git config user.email "robo@users.noreply.github.com"
+          if [ -f tiktok.csv ] && [ -n "$(git status --porcelain tiktok.csv)" ]; then
+            git add tiktok.csv
+            git commit -m "Atualiza fila do TikTok"
+            git pull --rebase origin main
+            git push origin HEAD:main
+          fi
