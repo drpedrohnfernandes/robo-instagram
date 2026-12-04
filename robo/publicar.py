@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
-"""Robô de postagens do Instagram e do Threads (@drpedrohnfernandes).
+"""Robô de postagens do Instagram, do Threads e do YouTube (@drpedrohnfernandes).
 
 Lê agenda.csv, publica pela API oficial o que venceu (modo auto) e abre um
 lembrete (issue no GitHub) para o que precisa de figurinha manual (rascunho).
 Linhas do tipo "threads" vão para o Threads (texto, fio e imagens).
+Linhas do tipo "youtube" sobem o vídeo como Short no YouTube.
 Só usa a biblioteca padrão do Python.
 """
 import csv
@@ -26,11 +27,18 @@ SIMULAR = os.environ.get("SIMULAR", "") == "1"
 JANELA_HORAS = 6        # post vencido há mais que isso não sai sozinho
 MAX_POR_RODADA = 3      # trava de segurança
 COLUNAS = ["data", "hora", "tipo", "modo", "arquivos", "legenda", "capa",
-           "link", "enquete", "status", "id_publicado", "obs", "responder_a"]
-TIPOS = {"reel", "story", "carrossel", "foto", "threads"}
+           "link", "enquete", "status", "id_publicado", "obs", "responder_a",
+           "titulo"]
+TIPOS = {"reel", "story", "carrossel", "foto", "threads", "youtube"}
 SEPARADOR_FIO = "---"   # na legenda do Threads, uma linha só com --- separa os posts do fio
 LIMITE_THREADS = 500    # caracteres por post no Threads
 VIDEO = (".mp4", ".mov")
+YOUTUBE_UPLOAD = "https://www.googleapis.com/upload/youtube/v3/videos"
+LIMITE_TITULO = 100     # caracteres no título do YouTube
+LIMITE_DESCRICAO = 5000
+# Categoria "Educação" (27). "Pessoas e blogs" seria 22.
+YT_CATEGORIA = os.environ.get("YT_CATEGORIA", "27")
+YT_PRIVACIDADE = os.environ.get("YT_PRIVACIDADE", "public")
 
 
 class Erro(Exception):
@@ -278,6 +286,99 @@ def conferir_token_threads():
                        f"e atualize o segredo THREADS_TOKEN. O atual vale mais {dias} dias.")
 
 
+# ---------- YouTube (Shorts) ----------
+
+def yt_token():
+    """Troca o refresh token por um token de acesso (vale 1 hora)."""
+    faltando = [v for v in ("YT_CLIENT_ID", "YT_CLIENT_SECRET", "YT_REFRESH_TOKEN")
+                if not os.environ.get(v)]
+    if faltando:
+        raise Erro("faltam os segredos do YouTube: " + ", ".join(faltando))
+    try:
+        resp = http("POST", "https://oauth2.googleapis.com/token", {
+            "client_id": os.environ["YT_CLIENT_ID"],
+            "client_secret": os.environ["YT_CLIENT_SECRET"],
+            "refresh_token": os.environ["YT_REFRESH_TOKEN"],
+            "grant_type": "refresh_token"})
+    except Erro as e:
+        if "invalid_grant" in str(e):
+            raise Erro("a autorização do YouTube venceu ou foi revogada. Gere um "
+                       "refresh token novo e atualize o segredo YT_REFRESH_TOKEN") from None
+        raise
+    return resp["access_token"]
+
+
+def titulo_youtube(linha):
+    titulo = linha["titulo"]
+    if not titulo and linha["legenda"]:
+        titulo = linha["legenda"].splitlines()[0]   # sem título: usa a 1ª linha da legenda
+    titulo = titulo.replace("<", "").replace(">", "").strip()
+    if not titulo:
+        raise Erro("Short sem título (preencha a coluna 'titulo')")
+    if len(titulo) > LIMITE_TITULO:
+        raise Erro(f"título com {len(titulo)} caracteres (máximo {LIMITE_TITULO})")
+    return titulo
+
+
+def publicar_youtube(linha):
+    """Sobe o vídeo como Short. O YouTube trata como Short o vídeo vertical de até 3 min."""
+    arquivos = [a.strip() for a in linha["arquivos"].split(";") if a.strip()]
+    conferir_arquivos(arquivos)
+    if len(arquivos) != 1 or not arquivos[0].lower().endswith(VIDEO):
+        raise Erro("o Short precisa de exatamente um vídeo (.mp4 ou .mov)")
+    titulo = titulo_youtube(linha)
+    descricao = linha["legenda"].replace("<", "").replace(">", "")
+    if "#shorts" not in descricao.lower():
+        descricao = (descricao + "\n\n#Shorts").strip()
+    if len(descricao) > LIMITE_DESCRICAO:
+        raise Erro(f"descrição com {len(descricao)} caracteres (máximo {LIMITE_DESCRICAO})")
+    meta = {
+        "snippet": {"title": titulo, "description": descricao,
+                    "categoryId": YT_CATEGORIA, "defaultLanguage": "pt-BR",
+                    "defaultAudioLanguage": "pt-BR"},
+        "status": {"privacyStatus": YT_PRIVACIDADE, "selfDeclaredMadeForKids": False,
+                   "embeddable": True},
+    }
+    caminho = os.path.join("midia", arquivos[0])
+    if SIMULAR:
+        print("   [simulação] Short do YouTube:", json.dumps(meta, ensure_ascii=False))
+        return "SIMULADO"
+    token = yt_token()
+    tamanho = os.path.getsize(caminho)
+    # 1) abre o envio (upload resumível)
+    req = urllib.request.Request(
+        f"{YOUTUBE_UPLOAD}?uploadType=resumable&part=snippet,status",
+        data=json.dumps(meta).encode(), method="POST",
+        headers={"Authorization": f"Bearer {token}",
+                 "Content-Type": "application/json; charset=UTF-8",
+                 "X-Upload-Content-Type": "video/*",
+                 "X-Upload-Content-Length": str(tamanho)})
+    try:
+        with urllib.request.urlopen(req, timeout=120) as r:
+            destino = r.headers["Location"]
+    except urllib.error.HTTPError as e:
+        raise Erro(f"o YouTube recusou o envio (HTTP {e.code}): "
+                   f"{e.read().decode(errors='replace')[:300]}") from None
+    # 2) manda o vídeo
+    with open(caminho, "rb") as f:
+        req = urllib.request.Request(destino, data=f.read(), method="PUT",
+                                     headers={"Authorization": f"Bearer {token}",
+                                              "Content-Type": "video/*"})
+    try:
+        with urllib.request.urlopen(req, timeout=900) as r:
+            video = json.loads(r.read().decode())
+    except urllib.error.HTTPError as e:
+        raise Erro(f"o YouTube recusou o vídeo (HTTP {e.code}): "
+                   f"{e.read().decode(errors='replace')[:300]}") from None
+    status = video.get("status", {})
+    if YT_PRIVACIDADE == "public" and status.get("privacyStatus") != "public":
+        abrir_lembrete(f"Short ficou privado: {titulo}",
+                       "O YouTube subiu o vídeo como privado. Isso acontece enquanto o projeto "
+                       "da API não passa pela auditoria do YouTube. Abra o YouTube Studio e "
+                       f"mude para público: https://studio.youtube.com/video/{video['id']}/edit")
+    return video["id"]
+
+
 # ---------- Lembretes (issues do GitHub) ----------
 
 def abrir_lembrete(titulo, texto):
@@ -302,6 +403,10 @@ def texto_rascunho(linha):
                   "(toque e segure em cada imagem), monte o post e adicione a música.", ""]
     elif linha["tipo"] == "reel":
         partes = ["Este Reel precisa de você. Baixe o vídeo e poste.", ""]
+    elif linha["tipo"] == "youtube":
+        partes = ["Short para você subir à mão no YouTube (app ou YouTube Studio).", ""]
+        if linha["titulo"]:
+            partes += [f"**Título:** {linha['titulo']}", ""]
     else:
         partes = ["Este Story precisa de você. Salve a arte, poste e adicione a figurinha.", ""]
     for i, a in enumerate(arquivos, start=1):
@@ -359,7 +464,7 @@ def rodar(agora=None):
         rotulo = f"{l['tipo']} de {l['data']} {l['hora']}"
         try:
             if l["tipo"] not in TIPOS:
-                raise Erro(f"tipo '{l['tipo']}' inválido (use reel, story, carrossel, foto ou threads)")
+                raise Erro(f"tipo '{l['tipo']}' inválido (use reel, story, carrossel, foto, threads ou youtube)")
             hora = quando(l)
         except (Erro, ValueError) as e:
             l["status"] = f"erro: {e}"
@@ -385,6 +490,8 @@ def rodar(agora=None):
             else:
                 if l["tipo"] == "threads":
                     l["id_publicado"] = publicar_threads(l)
+                elif l["tipo"] == "youtube":
+                    l["id_publicado"] = publicar_youtube(l)
                 else:
                     l["id_publicado"] = publicar(l)
                 l["status"] = "publicado"
@@ -450,6 +557,17 @@ if __name__ == "__main__":
                 sys.exit(f"THREADS FALHOU: {e}")
         else:
             print("THREADS: segredo THREADS_TOKEN não configurado")
+        if os.environ.get("YT_REFRESH_TOKEN"):
+            try:
+                t = yt_token()
+                canal = http("GET", "https://www.googleapis.com/youtube/v3/channels?part=snippet&mine=true",
+                             cabecalhos={"Authorization": f"Bearer {t}"})
+                nomes = [c["snippet"]["title"] for c in canal.get("items", [])]
+                print("YOUTUBE OK: canal", ", ".join(nomes) or "(nenhum canal nesta conta)")
+            except Erro as e:
+                sys.exit(f"YOUTUBE FALHOU: {e}")
+        else:
+            print("YOUTUBE: segredos do YouTube não configurados")
         sys.exit(0)
     conferir_token()
     conferir_token_threads()

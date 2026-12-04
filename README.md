@@ -1,6 +1,6 @@
-# Robô de postagens do Instagram e do Threads
+# Robô de postagens do Instagram, do Threads e do YouTube
 
-Publica sozinho, pela API oficial do Instagram e do Threads, o que estiver na `agenda.csv`.
+Publica sozinho, pela API oficial do Instagram, do Threads e do YouTube, o que estiver na `agenda.csv`.
 Roda sozinho no GitHub Actions (confere a agenda a cada 5 minutos), sem custo.
 
 ## Como agendar
@@ -12,7 +12,7 @@ Roda sozinho no GitHub Actions (confere a agenda a cada 5 minutos), sem custo.
 |---|---|
 | data | `03/12/2026` |
 | hora | `18:30` (horário da Bahia) |
-| tipo | `reel`, `story`, `carrossel`, `foto` ou `threads` |
+| tipo | `reel`, `story`, `carrossel`, `foto`, `threads` ou `youtube` |
 | modo | `auto` (publica sozinho) ou `rascunho` (só te avisa) |
 | arquivos | nome do arquivo em `midia/`; no carrossel, separe com `;` |
 | legenda | texto do post, com no máximo 5 hashtags |
@@ -21,6 +21,7 @@ Roda sozinho no GitHub Actions (confere a agenda a cada 5 minutos), sem custo.
 | enquete | opções separadas por `\|` (vira rascunho) |
 | status, id_publicado | o robô preenche |
 | obs | anotação livre |
+| titulo | título do Short no YouTube (só no tipo `youtube`) |
 
 ## Threads
 
@@ -36,6 +37,20 @@ Linha com tipo `threads` vai para o Threads, não para o Instagram.
 - `modo` `rascunho` abre um lembrete com o texto pronto para você postar à mão.
 - O token do Threads (segredo `THREADS_TOKEN`) vale 60 dias e o robô o renova
   sozinho todo dia às 8h. Se ele parar de funcionar, o robô abre um lembrete.
+
+## YouTube (Shorts)
+
+Linha com tipo `youtube` sobe o vídeo como Short no canal do YouTube.
+
+- **arquivos:** um vídeo só (o mesmo .mp4 do Reel). Vertical e com até 3 minutos
+  vira Short automaticamente.
+- **titulo:** até 100 caracteres. Se ficar vazio, o robô usa a 1ª linha da legenda.
+  Escreva do jeito que o paciente pesquisa (ex.: "TDAH em adulto: como é o diagnóstico?").
+- **legenda:** vira a descrição do vídeo. O robô acrescenta `#Shorts` no fim se faltar.
+- `modo` `rascunho` abre um lembrete com o vídeo, o título e a descrição para você subir à mão.
+- Enquanto o projeto da API não passar pela auditoria do YouTube, o vídeo sobe
+  como **privado**. O robô avisa com um lembrete e o link para deixar público no
+  YouTube Studio.
 
 ## Regras do robô
 
@@ -62,6 +77,8 @@ Linha com tipo `threads` vai para o Threads, não para o Instagram.
 - `IG_TOKEN`: token de acesso de longa duração
 - `THREADS_TOKEN`: token de longa duração do Threads (gerado no app da Meta, caso de uso Threads > Configurações > Gerador de token)
 - O ID da conta do Instagram fica no próprio agendador (não é sigiloso)
+- `YT_CLIENT_ID`, `YT_CLIENT_SECRET` e `YT_REFRESH_TOKEN`: credencial OAuth da
+  API do YouTube (Google Cloud), com permissão `youtube.upload`
 - `FB_APP_ID` e `FB_APP_SECRET`: opcionais, para avisar antes do token vencer
 
 ## Testar sem publicar
