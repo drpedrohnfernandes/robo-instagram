@@ -26,7 +26,7 @@ SIMULAR = os.environ.get("SIMULAR", "") == "1"
 JANELA_HORAS = 6        # post vencido há mais que isso não sai sozinho
 MAX_POR_RODADA = 3      # trava de segurança
 COLUNAS = ["data", "hora", "tipo", "modo", "arquivos", "legenda", "capa",
-           "link", "enquete", "status", "id_publicado", "obs"]
+           "link", "enquete", "status", "id_publicado", "obs", "responder_a"]
 TIPOS = {"reel", "story", "carrossel", "foto", "threads"}
 SEPARADOR_FIO = "---"   # na legenda do Threads, uma linha só com --- separa os posts do fio
 LIMITE_THREADS = 500    # caracteres por post no Threads
@@ -214,7 +214,8 @@ def publicar_threads(linha):
         if len(arquivos) > 20:
             raise Erro("o Threads aceita no máximo 20 imagens/vídeos por post")
     ids = []
-    anterior = None
+    # responder_a: id de um post já publicado; o novo post entra como resposta a ele
+    anterior = linha.get("responder_a") or None
     for i, texto in enumerate(partes):
         p = {"text": texto}
         if anterior:
