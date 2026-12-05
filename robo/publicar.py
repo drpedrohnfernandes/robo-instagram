@@ -620,6 +620,10 @@ if __name__ == "__main__":
                              cabecalhos={"Authorization": f"Bearer {t}"})
                 nomes = [c["snippet"]["title"] for c in canal.get("items", [])]
                 print("YOUTUBE OK: canal", ", ".join(nomes) or "(nenhum canal nesta conta)")
+                info = http("GET", "https://oauth2.googleapis.com/tokeninfo?access_token=" + urllib.parse.quote(t))
+                escopos = info.get("scope", "")
+                ok = "youtube.force-ssl" in escopos
+                print("YOUTUBE comentário/playlist:", "OK (escopo force-ssl presente)" if ok else "FALTA o escopo youtube.force-ssl")
             except Erro as e:
                 sys.exit(f"YOUTUBE FALHOU: {e}")
         else:
