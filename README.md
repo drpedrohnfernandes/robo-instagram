@@ -22,6 +22,7 @@ Roda sozinho no GitHub Actions (confere a agenda a cada 5 minutos), sem custo.
 | status, id_publicado | o robô preenche |
 | obs | anotação livre |
 | titulo | título do Short no YouTube (só no tipo `youtube`) |
+| playlist | playlist do YouTube (só no tipo `youtube`) |
 
 ## Threads
 
@@ -46,6 +47,11 @@ Linha com tipo `youtube` sobe o vídeo como Short no canal do YouTube.
   vira Short automaticamente.
 - **titulo:** até 100 caracteres. Se ficar vazio, o robô usa a 1ª linha da legenda.
   Escreva do jeito que o paciente pesquisa (ex.: "TDAH em adulto: como é o diagnóstico?").
+- **playlist:** nome da playlist do canal (ex.: `TDAH`, `Ansiedade`, `Burnout`). O robô cria a
+  playlist se ela não existir. Para mais de uma, separe com `;`.
+- Depois de publicar, o robô deixa um comentário com o link do WhatsApp (fixar o
+  comentário só dá no YouTube Studio). Playlist e comentário pedem o escopo
+  `youtube.force-ssl` no refresh token.
 - **legenda:** vira a descrição do vídeo. O robô acrescenta `#Shorts` no fim se faltar.
 - `modo` `rascunho` abre um lembrete com o vídeo, o título e a descrição para você subir à mão.
 - Enquanto o projeto da API não passar pela auditoria do YouTube, o vídeo sobe

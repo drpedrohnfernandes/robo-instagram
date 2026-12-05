@@ -28,7 +28,7 @@ JANELA_HORAS = 6        # post vencido há mais que isso não sai sozinho
 MAX_POR_RODADA = 3      # trava de segurança
 COLUNAS = ["data", "hora", "tipo", "modo", "arquivos", "legenda", "capa",
            "link", "enquete", "status", "id_publicado", "obs", "responder_a",
-           "titulo"]
+           "titulo", "playlist"]
 TIPOS = {"reel", "story", "carrossel", "foto", "threads", "youtube"}
 SEPARADOR_FIO = "---"   # na legenda do Threads, uma linha só com --- separa os posts do fio
 LIMITE_THREADS = 500    # caracteres por post no Threads
@@ -39,6 +39,12 @@ LIMITE_DESCRICAO = 5000
 # Categoria "Educação" (27). "Pessoas e blogs" seria 22.
 YT_CATEGORIA = os.environ.get("YT_CATEGORIA", "27")
 YT_PRIVACIDADE = os.environ.get("YT_PRIVACIDADE", "public")
+YOUTUBE_API = "https://www.googleapis.com/youtube/v3"
+# Comentário que o robô deixa em cada Short (fixar só dá no YouTube Studio)
+YT_COMENTARIO = os.environ.get(
+    "YT_COMENTARIO",
+    "📲 Agende sua consulta pelo WhatsApp: https://wa.me/5571981569522\n"
+    "🌐 drpedrohnfernandes.com.br · Atendimento em Salvador e online.")
 
 
 class Erro(Exception):
@@ -376,7 +382,57 @@ def publicar_youtube(linha):
                        "O YouTube subiu o vídeo como privado. Isso acontece enquanto o projeto "
                        "da API não passa pela auditoria do YouTube. Abra o YouTube Studio e "
                        f"mude para público: https://studio.youtube.com/video/{video['id']}/edit")
+    extras_youtube(token, video["id"], linha)
     return video["id"]
+
+
+def yt_api(metodo, caminho, token, corpo=None):
+    return http(metodo, f"{YOUTUBE_API}/{caminho}", corpo,
+                {"Authorization": f"Bearer {token}"}, como_json=corpo is not None)
+
+
+def yt_playlist(token, nome):
+    """Acha a playlist do canal pelo nome; cria (pública) se não existir."""
+    pagina = ""
+    while True:
+        r = yt_api("GET", f"playlists?part=snippet&mine=true&maxResults=50{pagina}", token)
+        for p in r.get("items", []):
+            if p["snippet"]["title"].strip().lower() == nome.strip().lower():
+                return p["id"]
+        if not r.get("nextPageToken"):
+            break
+        pagina = "&pageToken=" + r["nextPageToken"]
+    nova = yt_api("POST", "playlists?part=snippet,status", token, {
+        "snippet": {"title": nome, "defaultLanguage": "pt-BR"},
+        "status": {"privacyStatus": "public"}})
+    return nova["id"]
+
+
+def extras_youtube(token, video_id, linha):
+    """Playlist e comentário com o WhatsApp. Uma falha aqui não desfaz o post."""
+    problemas = []
+    for nome in [n.strip() for n in linha.get("playlist", "").split(";") if n.strip()]:
+        try:
+            yt_api("POST", "playlistItems?part=snippet", token, {"snippet": {
+                "playlistId": yt_playlist(token, nome),
+                "resourceId": {"kind": "youtube#video", "videoId": video_id}}})
+        except Erro as e:
+            problemas.append(f"playlist {nome}: {e}")
+    if YT_COMENTARIO:
+        try:
+            yt_api("POST", "commentThreads?part=snippet", token, {"snippet": {
+                "videoId": video_id,
+                "topLevelComment": {"snippet": {"textOriginal": YT_COMENTARIO}}}})
+        except Erro as e:
+            problemas.append(f"comentário: {e}")
+    if problemas:
+        print("   aviso YouTube:", "; ".join(problemas))
+        if any("insufficient" in p.lower() or "403" in p for p in problemas):
+            abrir_lembrete("YouTube: falta permissão para playlist/comentário",
+                           "O Short foi publicado, mas o robô não conseguiu pôr na playlist ou "
+                           "comentar. Gere um refresh token novo com o escopo "
+                           "https://www.googleapis.com/auth/youtube.force-ssl e atualize o segredo "
+                           "YT_REFRESH_TOKEN.\n\n" + "\n".join(problemas))
 
 
 # ---------- Lembretes (issues do GitHub) ----------
