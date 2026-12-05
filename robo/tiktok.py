@@ -102,12 +102,24 @@ def pedacos(tamanho):
     return PEDACO, tamanho // PEDACO   # o último pedaço leva o que sobrar
 
 
-def enviar(token, caminho):
+def enviar(token, caminho, legenda=""):
     tamanho = os.path.getsize(caminho)
     pedaco, total = pedacos(tamanho)
-    dados = tk(token, "post/publish/inbox/video/init/", {"source_info": {
+    corpo = {"source_info": {
         "source": "FILE_UPLOAD", "video_size": tamanho,
-        "chunk_size": pedaco, "total_chunk_count": total}})
+        "chunk_size": pedaco, "total_chunk_count": total}}
+    if legenda:
+        # A documentação do rascunho de vídeo não cita legenda (só a de foto).
+        # Tentamos mandar mesmo assim; se o TikTok recusar, vai sem legenda.
+        corpo["post_info"] = {"title": legenda[:2200], "description": legenda[:4000]}
+    try:
+        dados = tk(token, "post/publish/inbox/video/init/", corpo)
+    except Erro as e:
+        if "post_info" not in corpo:
+            raise
+        print(f"   o TikTok não aceitou a legenda no rascunho ({e}); enviando sem")
+        corpo.pop("post_info")
+        dados = tk(token, "post/publish/inbox/video/init/", corpo)
     url, publish_id = dados["upload_url"], dados["publish_id"]
     tipo = "video/quicktime" if caminho.lower().endswith(".mov") else "video/mp4"
     with open(caminho, "rb") as f:
@@ -207,7 +219,7 @@ def rodar(agora=None):
     registro = {"arquivo": arquivo, "enviado_em": agora.strftime("%d/%m/%Y %H:%M")}
     try:
         token = renovar_token()
-        publish_id = enviar(token, caminho)
+        publish_id = enviar(token, caminho, legenda)
         registro["publish_id"] = publish_id
         registro["status"] = "rascunho" if esperar(token, publish_id) == "SEND_TO_USER_INBOX" else "publicado"
     except Erro as e:
