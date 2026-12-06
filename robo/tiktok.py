@@ -1,8 +1,10 @@
 #!/usr/bin/env python3
 """Leva os Reels já publicados no Instagram para o TikTok, dois por dia.
 
-Pega na agenda.csv os Reels com status "publicado", do mais antigo para o
-mais novo, e manda o próximo da fila para a caixa de entrada do TikTok
+Primeiro pega na agenda.csv os Reels com status "publicado", do mais antigo
+para o mais novo. Quando eles acabam, busca na conta do Instagram os Reels
+antigos (do mais novo para o mais antigo). Manda o próximo para a caixa de
+entrada do TikTok
 (rascunho). Você recebe a notificação no app do TikTok, cola a legenda e
 publica. A legenda pronta chega num lembrete (issue) do GitHub.
 
@@ -15,6 +17,7 @@ import csv
 import json
 import os
 import sys
+import tempfile
 import time
 import urllib.error
 import urllib.parse
@@ -22,7 +25,7 @@ import urllib.request
 from datetime import datetime
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from publicar import FUSO, Erro, abrir_lembrete, http  # noqa: E402
+from publicar import FUSO, Erro, abrir_lembrete, http, ig  # noqa: E402
 
 API = "https://open.tiktokapis.com/v2"
 AGENDA = os.environ.get("AGENDA", "agenda.csv")
@@ -33,7 +36,7 @@ SIMULAR = os.environ.get("SIMULAR", "") == "1"
 HORAS = sorted(
     tuple(map(int, h.strip().split(":")))
     for h in (os.environ.get("TIKTOK_HORAS", "") or "12:00,19:00").split(",") if h.strip())
-COLUNAS = ["arquivo", "enviado_em", "status", "publish_id", "obs"]
+COLUNAS = ["arquivo", "enviado_em", "status", "publish_id", "obs", "legenda"]
 MB = 1024 * 1024
 PEDACO = 10 * MB                 # o TikTok aceita pedaços de 5 a 64 MB
 
@@ -171,8 +174,47 @@ def gravar(linhas):
         w.writerows(linhas)
 
 
+def reels_do_instagram(agenda, fila):
+    """Reels da conta do Instagram que não vieram pela agenda nem foram ao TikTok.
+
+    Do mais novo para o mais antigo. Cada um vira o arquivo "ig-<id>.mp4".
+    """
+    if not (os.environ.get("IG_TOKEN") and os.environ.get("IG_USER_ID")):
+        print("TikTok: sem IG_TOKEN/IG_USER_ID, não dá para buscar os Reels antigos")
+        return []
+    feitos = {l["arquivo"] for l in fila}
+    da_agenda = {(l.get("id_publicado") or "").strip() for l in agenda}
+    resp = ig("GET", f"{os.environ['IG_USER_ID']}/media", limit=100,
+              fields="id,caption,media_type,media_product_type,media_url,permalink,timestamp")
+    reels = []
+    for _ in range(30):                       # até ~3000 posts
+        for m in resp.get("data", []):
+            if m.get("media_product_type") != "REELS" or m.get("media_type") != "VIDEO":
+                continue
+            if m["id"] in da_agenda or f"ig-{m['id']}.mp4" in feitos:
+                continue
+            reels.append(m)
+        prox = (resp.get("paging") or {}).get("next")
+        if not prox:
+            break
+        resp = http("GET", prox)
+    return sorted(reels, key=lambda m: m.get("timestamp", ""), reverse=True)
+
+
+def baixar(url):
+    req = urllib.request.Request(url, headers={"User-Agent": "robo-instagram"})
+    arq = tempfile.NamedTemporaryFile(suffix=".mp4", delete=False)
+    try:
+        with urllib.request.urlopen(req, timeout=300) as r, arq:
+            while bloco := r.read(MB):
+                arq.write(bloco)
+    except urllib.error.URLError as e:
+        raise Erro(f"não consegui baixar o Reel do Instagram: {e}") from None
+    return arq.name
+
+
 def proximo(agenda, fila):
-    """O Reel mais antigo já publicado no Instagram que ainda não foi ao TikTok."""
+    """O Reel mais antigo já publicado pela agenda que ainda não foi ao TikTok."""
     feitos = {l["arquivo"] for l in fila}
     reels = []
     for l in agenda:
@@ -212,21 +254,38 @@ def rodar(agora=None):
         if sum(l["enviado_em"].startswith(hoje) and l["status"] == "erro" for l in fila) >= 2 * len(HORAS):
             print("TikTok: falhas demais hoje; tenta de novo amanhã")
             return
-    item = proximo(ler(AGENDA), fila)
-    if not item:
-        print("TikTok: nenhum Reel novo na fila")
-        return
-    _, arquivo, legenda = item
-    caminho = os.path.join("midia", arquivo)
-    print(f"TikTok: enviando {arquivo}")
-    if not os.path.isfile(caminho):
-        raise Erro(f"arquivo não encontrado em midia/: {arquivo}")
+    agenda = ler(AGENDA)
+    item = proximo(agenda, fila)
+    origem = ""
+    if item:
+        _, arquivo, legenda = item
+        caminho = os.path.join("midia", arquivo)
+        if not os.path.isfile(caminho):
+            raise Erro(f"arquivo não encontrado em midia/: {arquivo}")
+    else:
+        antigos = reels_do_instagram(agenda, fila)
+        print(f"TikTok: {len(antigos)} Reels antigos do Instagram ainda não foram ao TikTok")
+        if not antigos:
+            print("TikTok: nenhum Reel novo na fila")
+            return
+        m = antigos[0]
+        arquivo, legenda, caminho = f"ig-{m['id']}.mp4", (m.get("caption") or "").strip(), None
+        origem = m.get("permalink", "")
+    print(f"TikTok: enviando {arquivo} {origem}")
     if SIMULAR:
-        print(f"   [simulação] {arquivo} ({os.path.getsize(caminho) // 1024} KB), "
-              f"pedaços: {pedacos(os.path.getsize(caminho))}")
+        if caminho:
+            print(f"   [simulação] {arquivo} ({os.path.getsize(caminho) // 1024} KB), "
+                  f"pedaços: {pedacos(os.path.getsize(caminho))}")
+        else:
+            print(f"   [simulação] {arquivo}, postado em {m.get('timestamp')}: {legenda[:80]!r}")
         return
-    registro = {"arquivo": arquivo, "enviado_em": agora.strftime("%d/%m/%Y %H:%M")}
+    registro = {"arquivo": arquivo, "enviado_em": agora.strftime("%d/%m/%Y %H:%M"),
+                "legenda": legenda, "obs": origem}
     try:
+        if not caminho:
+            if not m.get("media_url"):
+                raise Erro("o Instagram não entregou o vídeo deste Reel (media_url vazio)")
+            caminho = baixar(m["media_url"])
         token = renovar_token()
         publish_id = enviar(token, caminho, legenda)
         registro["publish_id"] = publish_id
