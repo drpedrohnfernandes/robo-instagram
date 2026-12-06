@@ -89,7 +89,7 @@ Linha com tipo `youtube` sobe o vídeo como Short no canal do YouTube.
 
 ## TikTok (Reels viram rascunho)
 
-Todo dia, depois das 19h (horário da Bahia), o robô pega o Reel mais antigo
+Todo dia, às 12h e às 19h (horário da Bahia), o robô pega o Reel mais antigo
 que já saiu no Instagram e ainda não foi ao TikTok e manda para a caixa de
 entrada do TikTok. Você recebe a notificação no app, cola a legenda e publica.
 A legenda pronta chega num lembrete (issue) do GitHub.
@@ -97,7 +97,8 @@ A legenda pronta chega num lembrete (issue) do GitHub.
 - O que já foi enviado fica em `tiktok.csv` (o robô preenche). Para reenviar
   um Reel, apague a linha dele.
 - Só entram Reels com status `publicado` na agenda.
-- Mudar o horário: variável `TIKTOK_HORA` (ex.: `12:00`).
+- Sai um Reel em cada horário: por padrão às 12:00 e às 19:00 (dois por dia).
+  Para mudar, crie a variável `TIKTOK_HORAS` (ex.: `11:30,18:30`).
 - O TikTok aceita até 5 rascunhos pendentes por dia.
 - Por que rascunho: o TikTok só deixa app sem auditoria publicar direto em
   conta privada, e não audita app feito para a própria conta.
