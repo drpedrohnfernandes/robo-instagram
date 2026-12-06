@@ -96,7 +96,9 @@ A legenda pronta chega num lembrete (issue) do GitHub.
 
 - O que já foi enviado fica em `tiktok.csv` (o robô preenche). Para reenviar
   um Reel, apague a linha dele.
-- Só entram Reels com status `publicado` na agenda.
+- Primeiro vão os Reels com status `publicado` na agenda. Quando acabam, o robô
+  busca os Reels antigos da conta do Instagram (do mais novo para o mais antigo)
+  e manda um por horário, com a legenda original (fica anotada em `tiktok.csv`).
 - Sai um Reel em cada horário: por padrão às 12:00 e às 19:00 (dois por dia).
   Para mudar, crie a variável `TIKTOK_HORAS` (ex.: `11:30,18:30`).
 - O TikTok aceita até 5 rascunhos pendentes por dia.
