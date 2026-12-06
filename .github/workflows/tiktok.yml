@@ -2,7 +2,7 @@ name: Levar Reels para o TikTok
 
 on:
   schedule:
-    - cron: "20 * * * *"   # confere de hora em hora; envia um Reel por dia
+    - cron: "20 * * * *"   # confere de hora em hora; envia dois Reels por dia (12h e 19h)
   workflow_dispatch:
     inputs:
       simular:
@@ -34,12 +34,12 @@ jobs:
         with:
           python-version: "3.12"
       - run: pip install --quiet pynacl
-      - name: Enviar o Reel do dia
+      - name: Enviar o Reel do horário
         env:
           TIKTOK_CLIENT_KEY: ${{ secrets.TIKTOK_CLIENT_KEY }}
           TIKTOK_CLIENT_SECRET: ${{ secrets.TIKTOK_CLIENT_SECRET }}
           TIKTOK_REFRESH_TOKEN: ${{ secrets.TIKTOK_REFRESH_TOKEN }}
-          TIKTOK_HORA: ${{ vars.TIKTOK_HORA }}
+          TIKTOK_HORAS: ${{ vars.TIKTOK_HORAS }}
           GH_PAT: ${{ secrets.GH_PAT }}
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           SIMULAR: ${{ inputs.simular && '1' || '' }}

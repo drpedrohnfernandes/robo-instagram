@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Leva os Reels já publicados no Instagram para o TikTok, um por dia.
+"""Leva os Reels já publicados no Instagram para o TikTok, dois por dia.
 
 Pega na agenda.csv os Reels com status "publicado", do mais antigo para o
 mais novo, e manda o próximo da fila para a caixa de entrada do TikTok
@@ -28,7 +28,11 @@ API = "https://open.tiktokapis.com/v2"
 AGENDA = os.environ.get("AGENDA", "agenda.csv")
 FILA = os.environ.get("FILA_TIKTOK", "tiktok.csv")
 SIMULAR = os.environ.get("SIMULAR", "") == "1"
-HORA = os.environ.get("TIKTOK_HORA", "") or "19:00"   # horário da Bahia
+# Horários do dia em que sai um Reel (horário da Bahia = São Paulo).
+# Um Reel por horário: "12:00,19:00" dá dois por dia.
+HORAS = sorted(
+    tuple(map(int, h.strip().split(":")))
+    for h in (os.environ.get("TIKTOK_HORAS", "") or "12:00,19:00").split(",") if h.strip())
 COLUNAS = ["arquivo", "enviado_em", "status", "publish_id", "obs"]
 MB = 1024 * 1024
 PEDACO = 10 * MB                 # o TikTok aceita pedaços de 5 a 64 MB
@@ -182,26 +186,31 @@ def proximo(agenda, fila):
     return min(reels) if reels else None
 
 
-def ja_saiu_hoje(fila, agora):
+def enviados_hoje(fila, agora):
     hoje = agora.strftime("%d/%m/%Y")
-    return any(l["enviado_em"].startswith(hoje) and l["status"] != "erro" for l in fila)
+    return sum(l["enviado_em"].startswith(hoje) and l["status"] != "erro" for l in fila)
+
+
+def horarios_vencidos(agora):
+    """Quantos horários do dia já chegaram."""
+    return sum((agora.hour, agora.minute) >= hm for hm in HORAS)
 
 
 def rodar(agora=None):
     agora = agora or datetime.now(FUSO)
     fila = ler(FILA)
-    h, m = map(int, HORA.split(":"))
     forcar = os.environ.get("FORCAR", "") == "1"
     if not forcar:
-        if (agora.hour, agora.minute) < (h, m):
-            print(f"TikTok: ainda não deu {HORA}")
+        vencidos = horarios_vencidos(agora)
+        if vencidos == 0:
+            print("TikTok: ainda não deu o primeiro horário do dia")
             return
-        if ja_saiu_hoje(fila, agora):
-            print("TikTok: o Reel de hoje já foi enviado")
+        if enviados_hoje(fila, agora) >= vencidos:
+            print("TikTok: o Reel deste horário já foi enviado")
             return
         hoje = agora.strftime("%d/%m/%Y")
-        if sum(l["enviado_em"].startswith(hoje) and l["status"] == "erro" for l in fila) >= 2:
-            print("TikTok: duas falhas hoje; tenta de novo amanhã")
+        if sum(l["enviado_em"].startswith(hoje) and l["status"] == "erro" for l in fila) >= 2 * len(HORAS):
+            print("TikTok: falhas demais hoje; tenta de novo amanhã")
             return
     item = proximo(ler(AGENDA), fila)
     if not item:
