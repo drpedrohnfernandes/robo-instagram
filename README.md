@@ -87,39 +87,28 @@ Linha com tipo `youtube` sobe o vídeo como Short no canal do YouTube.
   API do YouTube (Google Cloud), com permissão `youtube.upload`
 - `FB_APP_ID` e `FB_APP_SECRET`: opcionais, para avisar antes do token vencer
 
-## TikTok (Reels viram rascunho)
+## TikTok (Reels publicados pelo Metricool)
 
-Todo dia, às 12h e às 19h (horário da Bahia), o robô pega o Reel mais antigo
-que já saiu no Instagram e ainda não foi ao TikTok e manda para a caixa de
-entrada do TikTok. Você recebe a notificação no app, cola a legenda e publica.
-A legenda pronta chega num lembrete (issue) do GitHub.
+A ação **Levar Reels para o TikTok** roda de hora em hora e reserva um Reel
+para cada horário de hoje e de amanhã (12h e 19h da Bahia; para mudar, crie a
+variável `TIKTOK_HORAS`, ex.: `11:30,18:30`). O post sai publicado no TikTok
+@drpedrohnfernandes pelo Metricool, com a legenda do Instagram.
 
-- O que já foi enviado fica em `tiktok.csv` (o robô preenche). Para reenviar
-  um Reel, apague a linha dele.
-- Primeiro vão os Reels com status `publicado` na agenda. Quando acabam, o robô
-  busca os Reels antigos da conta do Instagram (do mais novo para o mais antigo)
-  e manda um por horário, com a legenda original (fica anotada em `tiktok.csv`).
-- Sai um Reel em cada horário: por padrão às 12:00 e às 19:00 (dois por dia).
-  Para mudar, crie a variável `TIKTOK_HORAS` (ex.: `11:30,18:30`).
-- O TikTok aceita até 5 rascunhos pendentes por dia.
-- Por que rascunho: o TikTok só deixa app sem auditoria publicar direto em
-  conta privada, e não audita app feito para a própria conta.
-
-### Configurar uma vez
-
-1. Em developers.tiktok.com, crie um app (plataforma Web) com os produtos
-   **Login Kit** e **Content Posting API**, escopos `user.info.basic` e
-   `video.upload`. Cadastre um endereço de retorno (redirect URI) https.
-2. Segredos (Settings > Secrets and variables > Actions):
-   - `TIKTOK_CLIENT_KEY` e `TIKTOK_CLIENT_SECRET`: do app do TikTok
-   - `GH_PAT`: token do GitHub (fine-grained, só este repositório, permissão
-     *Secrets: read and write*), para o robô guardar o token do TikTok
-3. Variável (aba Variables): `TIKTOK_REDIRECT_URI`, igual à cadastrada no app.
-4. Actions > Conectar o TikTok > Run workflow, com o código vazio. Abra o link
-   que aparece no log, autorize e copie o valor de `code=` do endereço final.
-   Rode de novo colando esse código. Pronto: o segredo `TIKTOK_REFRESH_TOKEN`
-   é criado e o robô o renova sozinho.
-5. Teste: Actions > Levar Reels para o TikTok > Run workflow, com "Só simular".
+- Ordem: primeiro os Reels da `agenda.csv` com status `publicado`, do mais
+  antigo para o mais novo; depois os Reels antigos da conta do Instagram, do
+  mais novo para o mais antigo (arquivo `ig-<id>.mp4`, legenda original).
+- Tudo fica anotado em `tiktok.csv` (nunca repete). Status:
+  `pronto` (vídeo e legenda prontos, falta agendar), `agendado` (já está no
+  Metricool), `erro` (o robô tenta de novo). Linhas `rascunho` são do tempo em
+  que o robô mandava rascunhos para a caixa de entrada.
+- Com o plano **Advanced** do Metricool (tem API): crie o segredo
+  `METRICOOL_TOKEN` (Metricool > Configurações da conta > API) e a variável
+  `METRICOOL_USER_ID` (o `userId=` do endereço do Metricool). O robô agenda
+  sozinho.
+- Sem a API: o robô deixa as linhas `pronto` e a tarefa diária do Claude agenda
+  no Metricool e marca `agendado`.
+- Reels antigos do Instagram ficam guardados num ramo `tiktok-midia/<arquivo>`
+  até serem agendados (o Metricool copia o vídeo); depois o robô apaga o ramo.
 
 ## Testar sem publicar
 
