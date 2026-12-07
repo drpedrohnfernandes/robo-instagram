@@ -1,7 +1,7 @@
-arquivo,enviado_em,status,publish_id,obs,legenda
-2811-reel-alem-da-receita.mp4,04/12/2026 21:47,rascunho,v_inbox_file~v2.7715614692672981010,,
-2911-reel-interromper.mp4,04/12/2026 21:50,rascunho,v_inbox_file~v2.7715615600504080436,,
-3011-reel-nenhum-exame.mp4,05/12/2026 19:07,rascunho,v_inbox_file~v2.7715944733792569364,,
+arquivo,enviado_em,status,publish_id,obs,legenda,agendado_para,url
+2811-reel-alem-da-receita.mp4,04/12/2026 21:47,rascunho,v_inbox_file~v2.7715614692672981010,,,,
+2911-reel-interromper.mp4,04/12/2026 21:50,rascunho,v_inbox_file~v2.7715615600504080436,,,,
+3011-reel-nenhum-exame.mp4,05/12/2026 19:07,rascunho,v_inbox_file~v2.7715944733792569364,,,,
 0112-reel-ia-bem-na-escola.mp4,06/12/2026 12:07,rascunho,v_inbox_file~v2.7716207895880173588,,"""Ia bem na escola, só tirava 8, 9 e 10. Então não pode ser TDAH."" Mito.
 
 Eu não pergunto só a nota. Pergunto quanto custou aquela nota. Tem nota boa que custou horas e horas a mais de estudo, lidas e relidas, com muita angústia e ansiedade pela dificuldade de concentração. Só isso não é TDAH: é uma das coisas que eu pergunto.
@@ -25,7 +25,7 @@ Cenas ilustrativas.
 #tdah #tdahadulto #saudemental #salvador
 
 Saúde mental, seu cuidado principal!
-Dr. Pedro Henrique Neves Fernandes · Médico · CRM-BA 38705"
+Dr. Pedro Henrique Neves Fernandes · Médico · CRM-BA 38705",,
 0312-reel-paracetamol.mp4,06/12/2026 19:09,rascunho,v_inbox_file~v2.7716316322908817428,,"Tomou paracetamol na gravidez? Antes de se culpar pelo TDAH do seu filho, leia isto.
 
 Essa história rodou o mundo. A atualização de 2026 do consenso da Federação Mundial de TDAH foi aos melhores estudos. Quando os pesquisadores compararam irmãos, um exposto ao paracetamol na gestação e o outro não, a associação praticamente desapareceu. O mesmo aconteceu com antibióticos na gravidez.
@@ -47,4 +47,11 @@ Fonte: Faraone SV e cols. The World Federation of ADHD International Consensus S
 #tdah #gravidez #maternidade #saudemental #salvador
 
 Saúde mental, seu cuidado principal!
-Dr. Pedro Henrique Neves Fernandes · Médico · CRM-BA 38705"
+Dr. Pedro Henrique Neves Fernandes · Médico · CRM-BA 38705",,
+0412-reel-meme-automacao.mp4,07/12/2026 14:33,agendado,458132052,agendado no Metricool pelo Claude,"Envia para seu amigo que está em parceria com o Claude.
+
+A gente sabe que a vida do médico é corrida e se dedicar às redes sociais leva um tempo! A inteligência artificial veio para cortar processos e afastar barreiras. E você já começou a usar?
+
+Dr. Pedro Henrique Neves Fernandes · Médico · CRM-BA 38705
+
+#claude #inteligenciaartificial #automacao #bastidores #salvador",07/12/2026 19:00,https://raw.githubusercontent.com/drpedrohnfernandes/robo-instagram/ae892cdb558d7e636f1903b0dcd8c9561571d0ef/midia/0412-reel-meme-automacao.mp4

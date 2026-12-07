@@ -2,17 +2,13 @@ name: Levar Reels para o TikTok
 
 on:
   schedule:
-    - cron: "20 * * * *"   # confere de hora em hora; envia dois Reels por dia (12h e 19h)
+    - cron: "20 * * * *"   # confere de hora em hora; reserva os Reels de hoje e amanhã (12h e 19h)
   workflow_dispatch:
     inputs:
       simular:
         description: "Só simular (não envia nada)"
         type: boolean
         default: true
-      forcar:
-        description: "Enviar agora, sem esperar o horário do dia"
-        type: boolean
-        default: false
 
 permissions:
   contents: write
@@ -33,19 +29,15 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - run: pip install --quiet pynacl
-      - name: Enviar o Reel do horário
+      - name: Reservar os Reels no Metricool
         env:
-          TIKTOK_CLIENT_KEY: ${{ secrets.TIKTOK_CLIENT_KEY }}
-          TIKTOK_CLIENT_SECRET: ${{ secrets.TIKTOK_CLIENT_SECRET }}
-          TIKTOK_REFRESH_TOKEN: ${{ secrets.TIKTOK_REFRESH_TOKEN }}
+          METRICOOL_TOKEN: ${{ secrets.METRICOOL_TOKEN }}
+          METRICOOL_USER_ID: ${{ vars.METRICOOL_USER_ID }}
           IG_TOKEN: ${{ secrets.IG_TOKEN }}
           IG_USER_ID: "17841400869525550"
           TIKTOK_HORAS: ${{ vars.TIKTOK_HORAS }}
-          GH_PAT: ${{ secrets.GH_PAT }}
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           SIMULAR: ${{ inputs.simular && '1' || '' }}
-          FORCAR: ${{ inputs.forcar && '1' || '' }}
         run: python robo/tiktok.py
       - name: Salvar a fila
         if: always() && !inputs.simular
