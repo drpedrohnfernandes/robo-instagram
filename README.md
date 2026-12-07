@@ -105,8 +105,9 @@ variável `TIKTOK_HORAS`, ex.: `11:30,18:30`). O post sai publicado no TikTok
   `METRICOOL_TOKEN` (Metricool > Configurações da conta > API) e a variável
   `METRICOOL_USER_ID` (o `userId=` do endereço do Metricool). O robô agenda
   sozinho.
-- Sem a API: o robô deixa as linhas `pronto` e a tarefa diária do Claude agenda
-  no Metricool e marca `agendado`.
+- Plano Starter (o atual, sem API): o robô deixa as linhas `pronto` e a tarefa
+  "Agendar Reels do TikTok no Metricool" do Claude (8h47 e 16h47) agenda no
+  Metricool as que têm horário no futuro. `pronto` com horário passado = já saiu.
 - Reels antigos do Instagram ficam guardados num ramo `tiktok-midia/<arquivo>`
   até serem agendados (o Metricool copia o vídeo); depois o robô apaga o ramo.
 

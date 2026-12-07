@@ -11,9 +11,10 @@ Reel e reserva um para cada horário, anotando em tiktok.csv:
 
 - Com o segredo METRICOOL_TOKEN (plano Advanced, que tem API), o robô já
   agenda o post no Metricool e anota "agendado".
-- Sem ele, o robô deixa o post "pronto" (vídeo com endereço público, legenda
-  e horário). A tarefa diária do Claude lê as linhas "pronto", agenda no
-  Metricool e troca para "agendado".
+- Sem ele (plano Starter), o robô deixa o post "pronto" (vídeo com endereço
+  público, legenda e horário). Uma tarefa do Claude, duas vezes por dia, lê as
+  linhas "pronto" com horário no futuro e agenda no Metricool (confere antes
+  no Metricool para não duplicar). Ela não mexe neste repositório.
 
 O que já foi para o TikTok fica em tiktok.csv, para nunca repetir.
 Só usa a biblioteca padrão do Python.
@@ -175,13 +176,17 @@ def hospedar(arquivo, url_ig):
 
 
 def apagar_ramos(fila):
-    """Apaga os ramos tiktok-midia/ dos posts que já estão no Metricool."""
+    """Apaga os ramos tiktok-midia/ dos posts que já estão no Metricool
+    (agendados pela API, ou "pronto" cujo horário já passou)."""
     repo, token = os.environ.get("GITHUB_REPOSITORY"), os.environ.get("GITHUB_TOKEN")
     if SIMULAR or not (repo and token):
         return
     cab = {"Authorization": f"Bearer {token}", "Accept": "application/vnd.github+json"}
     for l in fila:
-        if l.get("status") in ("agendado", "publicado") and l["arquivo"].startswith("ig-") \
+        dt = quando(l)
+        no_metricool = l.get("status") in ("agendado", "publicado") or (
+            l.get("status") == "pronto" and dt and dt < datetime.now(FUSO) - timedelta(hours=2))
+        if no_metricool and l["arquivo"].startswith("ig-") \
                 and "raw.githubusercontent.com" in (l.get("url") or ""):
             ref = f"heads/tiktok-midia/{l['arquivo']}"
             req = urllib.request.Request(
@@ -231,12 +236,6 @@ def rodar(agora=None):
         print("TikTok: falhas demais hoje; tenta de novo amanhã")
         return
 
-    # "pronto" cujo horário passou sem ser agendado volta para a fila
-    for l in fila:
-        dt = quando(l)
-        if l.get("status") == "pronto" and dt and dt <= agora + FOLGA:
-            print(f"TikTok: {l['arquivo']} perdeu o horário {l['agendado_para']}; vai para o próximo")
-            l["agendado_para"] = ""
     livres = horarios_livres(fila, agora)
     if not livres:
         print("TikTok: os horários de hoje e amanhã já têm Reel")
