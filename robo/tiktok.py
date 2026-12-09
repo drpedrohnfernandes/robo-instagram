@@ -120,6 +120,11 @@ def reels_do_instagram(agenda, fila):
                 continue
             if m["id"] in da_agenda or f"ig-{m['id']}.mp4" in feitos:
                 continue
+            if not m.get("media_url"):
+                # O Instagram não entrega o vídeo de alguns Reels (por exemplo,
+                # com música do catálogo). Esses ficam de fora, para não travar a fila.
+                print(f"   pulando {m.get('permalink') or m['id']}: o Instagram não entrega o vídeo")
+                continue
             reels.append(m)
         prox = (resp.get("paging") or {}).get("next")
         if not prox:
