@@ -28,6 +28,11 @@ Roda sozinho no GitHub Actions (confere a agenda a cada 5 minutos), sem custo.
 
 Linha com tipo `threads` vai para o Threads, não para o Instagram.
 
+> **Desde 11/12/2026 o Threads é publicado pelo Metricool**, a pedido do Dr. Pedro, porque o
+> agendador do GitHub atrasava até 6 horas e posts se perdiam. As linhas de Threads que
+> estavam na fila ficaram com status `movido para o Metricool` (o robô pula linha com
+> status). Novos posts do Threads devem ser agendados no Metricool, não aqui.
+
 - **legenda:** o texto do post, até 500 caracteres. Para um fio, separe os
   posts com uma linha só com `---`; o robô publica o primeiro e responde a ele
   com os seguintes, na ordem.
